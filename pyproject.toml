@@ -11,9 +11,11 @@ dependencies = ["gymnasium>=1.1,<2", "numpy>=1.21"]
 
 [project.optional-dependencies]
 viewer = ["pygame>=2.6,<3"]
+agents = ["torch>=2.5,<3", "filelock>=3.12"]
+test = ["pytest>=7"]
 
 [tool.setuptools]
-packages = ["environment", "snake_ai", "visualization"]
+packages = ["environment", "snake_ai", "visualization", "agents", "models", "training", "evaluation"]
 include-package-data = false
 
 # Keep the original Python import path when installing the environment.

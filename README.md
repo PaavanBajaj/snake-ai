@@ -2,6 +2,8 @@
 
 `SnakeEnv` is a headless Gymnasium environment. Each call to `step` attempts one cell of movement. The optional Pygame viewer draws the snapshot produced by that call.
 
+Play, train, or compare the four agents using the [club agent guide](agents/README.md).
+
 ## View the Scoreboard layout
 
 Open [the Scoreboard preview](visualization/index.html) from a downloaded checkout. The frame selector shows the nine approved keyboard and dashboard states. The preview opens offline in a browser. [Design measurements and selection](https://github.com/PaavanBajaj/snake-ai/issues/3#issuecomment-7265441832).

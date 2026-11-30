@@ -14,3 +14,9 @@ design/
 !visualization/tests/
 visualization/tests/*
 !visualization/tests/test_board.py
+
+# Local training and evaluation runs. The club sample is tracked.
+.snake-run.lock
+/checkpoints/qlearning/
+/checkpoints/dqn/
+/results/benchmark/
