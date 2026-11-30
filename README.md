@@ -6,6 +6,19 @@
 
 Open [the Scoreboard preview](visualization/index.html) from a downloaded checkout. The frame selector shows the nine approved keyboard and dashboard states. The preview opens offline in a browser. [Design measurements and selection](https://github.com/PaavanBajaj/snake-ai/issues/3#issuecomment-7265441832).
 
+## Play with the keyboard
+
+In a Python 3.10+ environment, install the viewer and launch the game from the repository root.
+
+```sh
+python -m pip install '.[viewer]'
+python -m visualization.keyboard
+```
+
+The snake starts facing right and waits for a legal direction. Use the **arrow keys** or **WASD** to start and steer. Each tick accepts one turn and ignores direct reversals. **Space** pauses or resumes, **R** starts a fresh game, and **Esc** or the window close button exits. After a collision, the board holds the impact mark and the move count includes the final attempt.
+
+The default speed is 8 moves per second. Use `--speed` to choose a whole number from 1 to 30. For a slower game with repeatable apple placement, run `python -m visualization.keyboard --speed 2 --seed 15`.
+
 ## Attach the monitor to a training loop
 
 From the repository root, install with Python 3.10 or newer.
@@ -101,5 +114,3 @@ Run Gymnasium's checker in the activated environment.
 ```sh
 python -c 'from gymnasium.utils.env_checker import check_env; from environment import SnakeEnv; check_env(SnakeEnv(), skip_render_check=True)'
 ```
-
-With the viewer extra and pytest installed, run `python -m pytest -q visualization/tests/test_board.py visualization/tests/test_dashboard.py` to check the rendered frames, episode selection, CSV charts, and seeded replays using SDL's dummy display.

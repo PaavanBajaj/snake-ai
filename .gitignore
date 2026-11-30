@@ -9,9 +9,3 @@ dist/
 # Local replay tests and the complete design workshop.
 tests/
 design/
-
-# Ship the runtime rendering checks alongside the Pygame viewer.
-!visualization/tests/
-visualization/tests/*
-!visualization/tests/test_board.py
-!visualization/tests/test_dashboard.py

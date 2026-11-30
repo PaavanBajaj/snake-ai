@@ -12,6 +12,9 @@ from .board import BORDER, draw_board
 CANVAS = (960, 640)
 BOARD_REGION = (360, 40, 560, 560)
 SECONDARY = "#BBC0B6"
+END_STATUS = {
+    "wall": "Wall hit", "body": "Body hit", "win": "Board cleared", "no_food": "Move limit",
+}
 DISPLAY_FACES = ("DIN Condensed", "Impact", "Liberation Sans Narrow", "Arial")
 MONO_FACES = ("Menlo", "Consolas", "DejaVu Sans Mono")
 SANS_FACES = ("Helvetica Neue", "Arial", "Liberation Sans")
