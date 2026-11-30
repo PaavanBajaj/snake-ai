@@ -1,1 +1,1 @@
-"""Static Scoreboard preview files shipped with snake-ai."""
+"""Scoreboard preview, Pygame board renderer, and seeded episode example."""

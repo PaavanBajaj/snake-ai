@@ -9,3 +9,8 @@ dist/
 # Local replay tests and the complete design workshop.
 tests/
 design/
+
+# Ship the runtime board smoke so contributors can replay the rendering checks.
+!visualization/tests/
+visualization/tests/*
+!visualization/tests/test_board.py
