@@ -1,4 +1,4 @@
-"""Episode monitoring and the Scoreboard preview for Snake."""
+"""Headless episode logging, the Scoreboard preview, and the optional Pygame viewer."""
 
 from .monitor import EpisodeMonitor
 
