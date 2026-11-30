@@ -9,6 +9,9 @@ description = "A headless Snake environment for Gymnasium"
 requires-python = ">=3.10"
 dependencies = ["gymnasium>=1.1,<2", "numpy>=1.21"]
 
+[project.optional-dependencies]
+viewer = ["pygame>=2.6,<3"]
+
 [tool.setuptools]
 packages = ["environment", "snake_ai", "visualization"]
 include-package-data = false
@@ -20,4 +23,4 @@ snake_ai = "environment/compat/snake_ai"
 [tool.setuptools.package-data]
 environment = ["py.typed"]
 snake_ai = ["py.typed"]
-visualization = ["index.html", "frames/scoreboard-*.svg"]
+visualization = ["py.typed", "index.html", "frames/scoreboard-*.svg", "frames/episode-seed-15.png"]

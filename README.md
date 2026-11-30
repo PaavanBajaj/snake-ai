@@ -1,6 +1,6 @@
 # Snake AI
 
-`SnakeEnv` is a headless Gymnasium environment. Each call to `step` attempts one cell of movement. The game mechanics, board state, and rewards live in `environment/`.
+`SnakeEnv` is a headless Gymnasium environment. Each call to `step` attempts one cell of movement. The optional Pygame viewer draws the snapshot produced by that call.
 
 ## View the Scoreboard layout
 
@@ -37,6 +37,30 @@ PY
 
 To replay a game, reset with its seed and board settings, then pass the recorded actions to `step` in order. The earlier `from snake_ai import SnakeEnv` import also works.
 
+## Watch the seeded episode
+
+In the activated environment, install the viewer and launch its desktop window from the repository root.
+
+```sh
+python -m pip install '.[viewer]'
+python -m visualization.episode
+```
+
+Press **Space** to sample one move. With seed 15, the head starts at (5, 5) facing right, with the apple at (3, 9). The first two presses turn it up to (5, 4) and left to (4, 4). Move 16 eats the apple. Move 17 hits the bottom edge, leaving the final board visible until you close the window. [View the opening, first two turns, and final frame](visualization/frames/episode-seed-15.png).
+
+To paint a board in your own Pygame loop, pass a surface reserved for it, the current snapshot, and the `info` from the same reset or step. In the 960 × 640 Scoreboard, the large board region is `(360, 40, 560, 560)` and the dashboard region is `(660, 223, 260, 260)`.
+
+```python
+from visualization.board import draw_board
+
+observation, info = env.reset(seed=15)
+board = screen.subsurface((360, 40, 560, 560))
+draw_board(board, env.state, info)
+pygame.display.flip()
+```
+
+Your loop chooses each action and calls `env.step(action)`. Pass the resulting snapshot and `info` to `draw_board`, including on the terminal step. Repainting a saved snapshot consumes no actions or random numbers.
+
 ## Agent interface
 
 - `SnakeEnv(width=10, height=10)` starts a three-cell snake heading right. The minimum board is 4 columns by 2 rows.
@@ -53,3 +77,5 @@ Run Gymnasium's checker in the activated environment.
 ```sh
 python -c 'from gymnasium.utils.env_checker import check_env; from environment import SnakeEnv; check_env(SnakeEnv(), skip_render_check=True)'
 ```
+
+With the viewer extra and pytest installed, run `python -m pytest -q visualization/tests/test_board.py` to check the rendered pixels and seeded replays using SDL's dummy display.
