@@ -6,7 +6,7 @@
 
 Open [the Scoreboard preview](visualization/index.html) from a downloaded checkout. The frame selector shows the nine approved keyboard and dashboard states. The preview opens offline in a browser. [Design measurements and selection](https://github.com/PaavanBajaj/snake-ai/issues/3#issuecomment-7265441832).
 
-## Run an episode
+## Record a headless run
 
 From the repository root, install with Python 3.10 or newer.
 
@@ -16,26 +16,35 @@ python3 -m venv .venv
 python -m pip install .
 ```
 
-Run this example in the same shell. The environment seed controls apple placement. The action space has its own seed for sampling moves.
+Run this example in the same shell. Set `csv_path` to a new filename in an existing directory. The monitor creates the file and raises `FileExistsError` if a run already exists there.
 
 ```sh
 python - <<'PY'
-from environment import SnakeEnv
+import csv
 
-env = SnakeEnv()
-observation, info = env.reset(seed=15)
-env.action_space.seed(15)
-while True:
-    action = env.action_space.sample()  # Replace this line with your policy(observation).
-    observation, reward, terminated, truncated, info = env.step(action)
-    if terminated or truncated:
-        print(f"{info['end_reason']} after {info['moves']} moves")
-        break
-env.close()
+from environment import SnakeEnv
+from visualization import EpisodeMonitor
+
+csv_path = "episodes.csv"
+with EpisodeMonitor(SnakeEnv(), csv_path=csv_path) as env:
+    for seed in (15, 16, 17):
+        observation, info = env.reset(seed=seed)  # Seeds apple placement.
+        env.action_space.seed(seed)  # Only the example sampler needs this seed.
+        while True:
+            action = env.action_space.sample()  # Replace with your policy(observation).
+            observation, reward, terminated, truncated, info = env.step(action)
+            if terminated or truncated:
+                break
+
+with open(csv_path, newline="", encoding="utf-8") as output:
+    for episode in csv.DictReader(output):
+        print(episode)
 PY
 ```
 
-To replay a game, reset with its seed and board settings, then pass the recorded actions to `step` in order. The earlier `from snake_ai import SnakeEnv` import also works.
+Keep the wrapper, reset, step, and end-flag check when you plug in your policy. Each completed episode writes one row. `episode` counts resets starting at 1, `apples` counts apples eaten, `moves` includes the fatal attempt, and `episode_return` sums all rewards. `end_reason` is `wall`, `body`, `win`, or `no_food`. Resetting or closing partway through a game omits that episode from the CSV.
+
+For a run without logging, use `with SnakeEnv() as env:` and the same reset and step loop. To replay a game, reset with its seed and board settings, then pass the recorded actions to `step` in order. The earlier `from snake_ai import SnakeEnv` import also works.
 
 ## Agent interface
 
