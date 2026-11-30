@@ -28,11 +28,13 @@ class EpisodeMonitor(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
     env: SnakeEnv
 
     def __init__(
-        self, env: SnakeEnv, csv_path: str | PathLike[str], *, watch_every: int | None = None
+        self, env: SnakeEnv, csv_path: str | PathLike[str], *, watch_every: int | None = None,
+        hold_on_loss: bool = False,
     ) -> None:
         """Create a new CSV. Pass a positive watch interval to open the optional viewer."""
         super().__init__(env)
         self._watch_every = None if watch_every is None else index(watch_every)
+        self._hold_on_loss = hold_on_loss
         if self._watch_every is not None and self._watch_every < 1:
             raise ValueError("watch_every must be positive")
         self._viewer: Dashboard | None = None
@@ -86,6 +88,9 @@ class EpisodeMonitor(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
         # The board follows every live move. The chart gains a score only at completion.
         if self._viewer is not None:
             self._viewer.present(self.env.state, info, self._episode, apples, self._history)
+            if self._hold_on_loss and info["end_reason"] in ("wall", "body"):
+                self._viewer.wait_after_loss()
+                self._close_viewer()
         return result
 
     def _close_viewer(self) -> None:

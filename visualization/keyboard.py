@@ -17,11 +17,13 @@ DIRECTIONS = {
 READY = "Ready"
 PLAYING = "Playing"
 PAUSED = "Paused"
+LOST = "You've lost"
 
 HINTS = {
     READY: ("Arrows / WASD to start",),
     PLAYING: ("Arrows / WASD steer", "Space pauses"),
     PAUSED: ("Space to resume",),
+    LOST: ("Press Escape to return",),
 }
 
 
@@ -48,6 +50,8 @@ def _play(env: SnakeEnv, interval_ms: int, seed: int | None) -> None:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 return
+            if status == LOST:
+                continue
             if event.key == pygame.K_r:
                 _, info = env.reset()
                 status, pending_action = READY, 0
@@ -72,7 +76,8 @@ def _play(env: SnakeEnv, interval_ms: int, seed: int | None) -> None:
             _, _, terminated, truncated, info = env.step(pending_action)
             pending_action = 0
             if terminated or truncated:
-                status = END_STATUS[info["end_reason"]]  # Hold the fatal or winning frame.
+                reason = info["end_reason"]
+                status = LOST if reason in ("wall", "body") else END_STATUS[reason]
         elif event.type != pygame.WINDOWEXPOSED:
             continue
         # Only play runs a clock. Clear queued ticks when stopping and

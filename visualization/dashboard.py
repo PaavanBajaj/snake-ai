@@ -62,6 +62,23 @@ class Dashboard:
         """Release the display when this viewing ends."""
         pygame.display.quit()
 
+    def wait_after_loss(self) -> None:
+        """Keep the last board and score visible until the player dismisses them."""
+        self.screen.fill("black", (650, 0, 280, 100))
+        self.display_font.render_to(self.screen, (660, 18), "You've lost", "white", size=37)
+        self.display_font.render_to(self.screen, (660, 68), "Press Escape to return", "white", size=18)
+        final_frame = self.screen.copy()
+        pygame.display.flip()
+        while True:
+            event = pygame.event.wait()
+            if event.type in (pygame.QUIT, pygame.WINDOWCLOSE):
+                return
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+                return
+            if event.type == pygame.WINDOWEXPOSED:
+                self.screen.blit(final_frame, (0, 0))
+                pygame.display.flip()
+
     def close_requested(self) -> bool:
         """Drain window events and report a user-initiated close."""
         return any(event.type in (pygame.QUIT, pygame.WINDOWCLOSE) for event in pygame.event.get())

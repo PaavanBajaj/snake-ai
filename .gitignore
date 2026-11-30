@@ -9,3 +9,17 @@ dist/
 # Local replay tests and the complete design workshop.
 tests/
 design/
+
+# Include the shared Pygame replay tests.
+!visualization/tests/
+visualization/tests/*
+!visualization/tests/test_board.py
+!visualization/tests/test_dashboard.py
+!visualization/tests/test_keyboard.py
+
+# Local training and evaluation runs. The club sample is tracked.
+.snake-run.lock
+/checkpoints/qlearning/
+/checkpoints/dqn/
+/results/benchmark/
+/results/demo-runs/
