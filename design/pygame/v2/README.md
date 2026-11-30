@@ -1,5 +1,7 @@
 # History-first dashboard, version 2
 
+Paavan selected [**Scoreboard**](#scoreboard) as the runtime reference for the Pygame board, keyboard play and watched episodes.
+
 Compare the watched and keyboard views at the same moment. The mock data is episode 50, 3 apples and 24 moves. A thumbnail jumps to that treatment’s nine frames. From a checkout, open the [HTML viewer](index.html) to switch treatments while holding any frame fixed.
 
 | Treatment | Watched episode | Keyboard play |
@@ -106,9 +108,13 @@ Menlo or monospace titles at 32 px for score history, 25 px for watched mode and
 
 Condensed numerals give the episode number its own row. A lightly filled score trace makes peaks easy to find, and the head has two cutout eyes.
 
-DIN Condensed with Impact and sans-serif fallbacks. Titles are 64 px for score history, 41 px for watched mode and 62 px for keyboard mode. The episode is 80 px, watched scores are 70 px and keyboard counters are 88 px. The watched board starts at (660, 223), between the episode number and the two counters. The apple and mean use `#C6FC58`.
+Use DIN Condensed with Impact and sans-serif fallbacks. Titles are 64 px for score history, 41 px for watched mode and 62 px for keyboard mode.
 
-<details>
+- **Keyboard.** The default board begins at (360, 40) with 56 px cells. In the left rail at x = 40, the status baseline is y = 137. The 88 px apple and move values sit at y = 298 and 437. Hints begin at y = 550 and are spaced 26 px apart.
+- **Watched.** The plot spans (72, 189) to (596, 483). The 80 px episode number is right-aligned at (920, 189). The 26 px-cell board starts at (660, 223). Below it, the 70 px apple and move values align at y = 592, at x = 660 and 798.
+- **Board and chart marks.** Use `#000000` for the canvas, `#FFFFFF` for the head and primary text, `#DDE4D2` for the connected body, `#BBC0B6` for secondary text, `#2B3029` for the grid and `#66705E` for its border. The impact mark is `#FF936D`. Draw raw scores with a 1.8 px solid `#AAB49E` line over a `#10150D` fill. The 3 px mean uses `#C6FC58`, 7 px on and 5 px off. The hollow apple diamond uses the same green.
+
+<details open>
 <summary>View the nine Scoreboard frames</summary>
 
 **Watched episode**

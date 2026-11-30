@@ -1,10 +1,8 @@
 # Pygame layout reference
 
-Paavan selected [**Option C, history-first dashboard**](#option-c) for keyboard play and the watched-episode viewer. Its watched view gives the chart the largest region. Keyboard play puts the controls on the left and the large board on the right.
+Paavan selected **Scoreboard**, the version 2 treatment of Option C, for keyboard play and the watched-episode viewer. [Selected frames and runtime measurements](v2/README.md#scoreboard).
 
-[Compare the three version 2 visual treatments for Option C.](v2/README.md)
-
-Compare the three layouts on a **960 × 640** canvas. Each uses the same mock data. A thumbnail jumps to its layout. Expand the nine frames for an option to inspect each state. Use your browser’s **Open Image in New Tab** command for a native-size view.
+The original three layout studies below use the same mock data on a **960 × 640** canvas. A thumbnail jumps to its layout. Expand the nine frames for an option to inspect each state. Use your browser’s **Open Image in New Tab** command for a native-size view.
 
 | Layout | Keyboard play | Watched episode |
 | --- | --- | --- |
@@ -144,7 +142,7 @@ The live example shows six occupied cells, 3 apples, and 24 moves. From the righ
 | Watched column | x = 656 to 928. Title baseline y = 76. Board region (656, 103), 272 × 286. Default grid origin (657, 111), cell 27. |
 | Watched counters | Below the board at top y = 414. Columns at x = 656, 750, 844. |
 
-<details open>
+<details>
 <summary>View all nine frames for option C</summary>
 
 **Active keyboard play.** Move 24. The head faces the right edge.
