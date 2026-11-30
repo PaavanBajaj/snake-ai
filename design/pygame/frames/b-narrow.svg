@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title">
+<title id="title">Option B, Stacked board and chart: keyboard, Playing</title>
+<rect width="960" height="640" fill="#000000"/>
+<text x="32" y="64" text-anchor="start" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="26">Keyboard play</text>
+<text x="32" y="91" text-anchor="start" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="16">Playing</text>
+<text x="672" y="45" text-anchor="start" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="13">APPLES</text><text x="672" y="89" text-anchor="start" fill="#FFFFFF" font-family="Menlo, Consolas, monospace" font-size="40">1</text>
+<text x="810" y="45" text-anchor="start" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="13">MOVES</text><text x="810" y="89" text-anchor="start" fill="#FFFFFF" font-family="Menlo, Consolas, monospace" font-size="40">4</text>
+<line x1="32" y1="103" x2="928" y2="103" stroke="#64706E" stroke-width="1"/>
+<g transform="translate(388 299)">
+<line x1="46" y1="0" x2="46" y2="92" stroke="#293231" stroke-width="1"/>
+<line x1="92" y1="0" x2="92" y2="92" stroke="#293231" stroke-width="1"/>
+<line x1="138" y1="0" x2="138" y2="92" stroke="#293231" stroke-width="1"/>
+<line x1="0" y1="46" x2="184" y2="46" stroke="#293231" stroke-width="1"/>
+<rect width="184" height="92" fill="none" stroke="#64706E"/>
+<g transform="translate(92 0) scale(46)"><rect x=".14" y=".14" width=".72" height=".72" fill="#C9D3D0"/></g>
+<g transform="translate(138 0) scale(46)"><rect x=".14" y=".14" width=".72" height=".72" fill="#C9D3D0"/></g>
+<g transform="translate(138 46) scale(46)"><rect x=".14" y=".14" width=".72" height=".72" fill="#C9D3D0"/></g>
+<g transform="translate(46 0) scale(46)"><path transform="rotate(180 .5 .5)" d="M.13 .14 H.53 L.89 .5 .53 .86 H.13 Z" fill="#FFFFFF"/></g>
+<g transform="translate(0 46) scale(46)"><path d="M.5 .23 .77 .5 .5 .77 .23 .5 Z" fill="none" stroke="#BEF477" stroke-width=".075"/></g>
+</g>
+<text x="480" y="605" text-anchor="middle" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="16">Arrows / WASD steer · Space pauses</text>
+</svg>

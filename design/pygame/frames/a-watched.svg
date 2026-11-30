@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title">
+<title id="title">Option A, Board with a right rail: watched episode 50</title>
+<rect width="960" height="640" fill="#000000"/>
+<g transform="translate(32 50)">
+<line x1="54" y1="0" x2="54" y2="540" stroke="#293231" stroke-width="1"/>
+<line x1="108" y1="0" x2="108" y2="540" stroke="#293231" stroke-width="1"/>
+<line x1="162" y1="0" x2="162" y2="540" stroke="#293231" stroke-width="1"/>
+<line x1="216" y1="0" x2="216" y2="540" stroke="#293231" stroke-width="1"/>
+<line x1="270" y1="0" x2="270" y2="540" stroke="#293231" stroke-width="1"/>
+<line x1="324" y1="0" x2="324" y2="540" stroke="#293231" stroke-width="1"/>
+<line x1="378" y1="0" x2="378" y2="540" stroke="#293231" stroke-width="1"/>
+<line x1="432" y1="0" x2="432" y2="540" stroke="#293231" stroke-width="1"/>
+<line x1="486" y1="0" x2="486" y2="540" stroke="#293231" stroke-width="1"/>
+<line x1="0" y1="54" x2="540" y2="54" stroke="#293231" stroke-width="1"/>
+<line x1="0" y1="108" x2="540" y2="108" stroke="#293231" stroke-width="1"/>
+<line x1="0" y1="162" x2="540" y2="162" stroke="#293231" stroke-width="1"/>
+<line x1="0" y1="216" x2="540" y2="216" stroke="#293231" stroke-width="1"/>
+<line x1="0" y1="270" x2="540" y2="270" stroke="#293231" stroke-width="1"/>
+<line x1="0" y1="324" x2="540" y2="324" stroke="#293231" stroke-width="1"/>
+<line x1="0" y1="378" x2="540" y2="378" stroke="#293231" stroke-width="1"/>
+<line x1="0" y1="432" x2="540" y2="432" stroke="#293231" stroke-width="1"/>
+<line x1="0" y1="486" x2="540" y2="486" stroke="#293231" stroke-width="1"/>
+<rect width="540" height="540" fill="none" stroke="#64706E"/>
+<g transform="translate(432 270) scale(54)"><rect x=".14" y=".14" width=".72" height=".72" fill="#C9D3D0"/></g>
+<g transform="translate(378 270) scale(54)"><rect x=".14" y=".14" width=".72" height=".72" fill="#C9D3D0"/></g>
+<g transform="translate(378 324) scale(54)"><rect x=".14" y=".14" width=".72" height=".72" fill="#C9D3D0"/></g>
+<g transform="translate(324 324) scale(54)"><rect x=".14" y=".14" width=".72" height=".72" fill="#C9D3D0"/></g>
+<g transform="translate(270 324) scale(54)"><rect x=".14" y=".14" width=".72" height=".72" fill="#C9D3D0"/></g>
+<g transform="translate(486 270) scale(54)"><path transform="rotate(0 .5 .5)" d="M.13 .14 H.53 L.89 .5 .53 .86 H.13 Z" fill="#FFFFFF"/></g>
+<g transform="translate(162 108) scale(54)"><path d="M.5 .23 .77 .5 .5 .77 .23 .5 Z" fill="none" stroke="#BEF477" stroke-width=".075"/></g>
+</g>
+<text x="604" y="76" text-anchor="start" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="26">Watched episode</text>
+<text x="604" y="124" text-anchor="start" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="13">EPISODE</text><text x="604" y="168" text-anchor="start" fill="#FFFFFF" font-family="Menlo, Consolas, monospace" font-size="40">50</text>
+<text x="714" y="124" text-anchor="start" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="13">APPLES</text><text x="714" y="168" text-anchor="start" fill="#FFFFFF" font-family="Menlo, Consolas, monospace" font-size="40">3</text>
+<text x="824" y="124" text-anchor="start" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="13">MOVES</text><text x="824" y="168" text-anchor="start" fill="#FFFFFF" font-family="Menlo, Consolas, monospace" font-size="40">24</text>
+<line x1="604" y1="195" x2="928" y2="195" stroke="#64706E" stroke-width="1"/>
+<text x="604" y="242" text-anchor="start" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="22">Score history</text>
+<line x1="604" y1="268" x2="626" y2="268" stroke="#A4AEAD" stroke-width="1.6"/>
+<text x="634" y="273" text-anchor="start" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="14">Score</text>
+<path d="M687 268h24" stroke="#BEF477" stroke-width="2.6" stroke-dasharray="7 4"/>
+<text x="719" y="273" text-anchor="start" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="14">20-ep mean</text>
+<text x="604" y="300" text-anchor="start" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="14">Apples</text>
+<text x="918" y="529" text-anchor="end" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="14">Completed episode</text>
+<line x1="630" y1="483" x2="918" y2="483" stroke="#293231" stroke-width="1"/>
+<text x="623" y="487" text-anchor="end" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="13">0</text>
+<line x1="630" y1="426.33" x2="918" y2="426.33" stroke="#293231" stroke-width="1"/>
+<text x="623" y="430.33" text-anchor="end" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="13">4</text>
+<line x1="630" y1="369.67" x2="918" y2="369.67" stroke="#293231" stroke-width="1"/>
+<text x="623" y="373.67" text-anchor="end" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="13">8</text>
+<line x1="630" y1="313" x2="918" y2="313" stroke="#293231" stroke-width="1"/>
+<text x="623" y="317" text-anchor="end" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="13">12</text>
+<line x1="630" y1="313" x2="630" y2="483" stroke="#64706E" stroke-width="1"/>
+<line x1="630" y1="483" x2="918" y2="483" stroke="#64706E" stroke-width="1"/>
+<line x1="630" y1="483" x2="630" y2="487" stroke="#64706E" stroke-width="1"/>
+<text x="630" y="504" text-anchor="middle" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="13">1</text>
+<line x1="684" y1="483" x2="684" y2="487" stroke="#64706E" stroke-width="1"/>
+<text x="684" y="504" text-anchor="middle" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="13">10</text>
+<line x1="744" y1="483" x2="744" y2="487" stroke="#64706E" stroke-width="1"/>
+<text x="744" y="504" text-anchor="middle" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="13">20</text>
+<line x1="804" y1="483" x2="804" y2="487" stroke="#64706E" stroke-width="1"/>
+<text x="804" y="504" text-anchor="middle" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="13">30</text>
+<line x1="864" y1="483" x2="864" y2="487" stroke="#64706E" stroke-width="1"/>
+<text x="864" y="504" text-anchor="middle" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="13">40</text>
+<line x1="918" y1="483" x2="918" y2="487" stroke="#64706E" stroke-width="1"/>
+<text x="918" y="504" text-anchor="middle" fill="#B7C0BF" font-family="Arial, Helvetica, sans-serif" font-size="13">49</text>
+<polyline points="630,483 636,454.67 642,468.83 648,440.5 654,483 660,454.67 666,426.33 672,468.83 678,440.5 684,454.67 690,483 696,412.17 702,440.5 708,468.83 714,426.33 720,454.67 726,412.17 732,440.5 738,468.83 744,398 750,454.67 756,426.33 762,440.5 768,383.83 774,426.33 780,454.67 786,412.17 792,369.67 798,440.5 804,398 810,412.17 816,426.33 822,355.5 828,412.17 834,440.5 840,383.83 846,426.33 852,369.67 858,398 864,412.17 870,341.33 876,426.33 882,383.83 888,398 894,355.5 900,412.17 906,313 912,383.83 918,369.67" fill="none" stroke="#A4AEAD" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="744,449 750,447.58 756,446.17 762,444.75 768,441.92 774,439.08 780,439.08 786,438.38 792,433.42 798,433.42 804,430.58 810,427.04 816,427.75 822,423.5 828,420.67 834,421.38 840,417.83 846,418.54 852,415 858,411.46 864,412.17 870,406.5 876,406.5 882,403.67 888,404.38 894,400.83 900,398.71 906,393.75 912,394.46 918,390.92" fill="none" stroke="#BEF477" stroke-width="2.6" stroke-dasharray="7 4"/>
+</svg>
