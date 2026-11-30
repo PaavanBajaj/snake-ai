@@ -19,6 +19,32 @@ Choose **1** to play with the keyboard, **2–5** to watch an agent, **6** to be
 
 **Contributors.** Paavan Bajaj developed the game environment, keyboard controls, viewer, and dashboard. Rudra Chopra developed the four agents, learning pipelines, trained checkpoints, benchmarks, and club launcher. [PaavanBajaj](https://github.com/PaavanBajaj) · [RudraChopra](https://github.com/RudraChopra)
 
+## Watch Q-learning, DQN, and A* play
+
+After the setup above, run a command from the repository root. The two learners each train for 100 episodes. The dashboard shows every move of episodes 10, 20, and so on, including exploratory turns. Use `--watch-every 1` to watch every episode.
+
+**Train Q-learning**
+
+```sh
+.venv/bin/python -m training.train_q --episodes 100 --watch-every 10
+```
+
+**Train the deep Q-network (DQN)**
+
+```sh
+.venv/bin/python -m training.train_dqn --episodes 100 --watch-every 10
+```
+
+Each trainer saves its own checkpoint. To continue an existing run, add `--resume` and set `--episodes` to the new total.
+
+**Watch A\* pathfinding**
+
+A* plans a route from the current board. It has no training phase. This Mac launcher command shows game 20 after the first 19 run headlessly.
+
+```sh
+"./Test SnakeAI.command" 3
+```
+
 ## View the Scoreboard layout
 
 Open [the Scoreboard preview](visualization/index.html) from a downloaded checkout. The frame selector shows the nine approved keyboard and dashboard states. The preview opens offline in a browser. [Design measurements and selection](https://github.com/PaavanBajaj/snake-ai/issues/3#issuecomment-7265441832).
@@ -79,12 +105,11 @@ For a run without logging, use `with SnakeEnv() as env:` and the same reset and 
 
 ## Watch selected episodes and reopen the chart
 
-To watch the actual DQN train, install the agent and viewer extras and run the trainer from the repository root. Use a fresh run directory or add `--resume` to continue it. The same options work with `training.train_q`.
+After training, open either learner's score chart from the repository root.
 
 ```sh
-python -m pip install '.[agents,viewer]'
-python -m training.train_dqn --episodes 100 --watch-every 50 --run-dir checkpoints/dqn
-python -m visualization.plot checkpoints/dqn/training.csv
+.venv/bin/python -m visualization.plot checkpoints/qlearning/training.csv
+.venv/bin/python -m visualization.plot checkpoints/dqn/training.csv
 ```
 
 In the activated environment, run the sampled-action demo with a new CSV filename.
