@@ -6,7 +6,7 @@ from .astar_agent import AStarAgent
 def play_episode(env, agent, seed, max_steps, *, learn=False):
     if max_steps < 1:
         raise ValueError("max_steps must be positive")
-    observation, _ = env.reset(seed=seed)
+    observation, _ = env.reset(seed=seed, options={"max_steps": max_steps})
     agent.reset()
     initial_length = len(env.unwrapped.state.body)
     total_reward = 0.0

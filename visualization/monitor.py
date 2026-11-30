@@ -1,6 +1,7 @@
 """Log a caller-driven Snake run and optionally watch selected episodes."""
 
 import csv
+from collections.abc import Iterable
 from operator import index
 from os import PathLike
 from typing import TYPE_CHECKING, Any
@@ -21,17 +22,18 @@ class EpisodeMonitor(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
 
     `episode` numbers resets starting at 1. `apples` counts apples eaten,
     `moves` counts attempted moves, and `episode_return` sums step rewards.
-    `end_reason` is wall, body, win, or no_food. A reset or close during play
+    `end_reason` is wall, body, win, no_food, or step_limit. A reset or close during play
     abandons that episode without writing a row.
     """
 
     env: SnakeEnv
 
     def __init__(
-        self, env: SnakeEnv, csv_path: str | PathLike[str], *, watch_every: int | None = None,
-        hold_on_loss: bool = False,
+        self, env: SnakeEnv, csv_path: str | PathLike[str] | None = None, *,
+        watch_every: int | None = None, hold_on_loss: bool = False,
+        previous_scores: Iterable[tuple[int, int]] = (),
     ) -> None:
-        """Create a new CSV. Pass a positive watch interval to open the optional viewer."""
+        """Optionally write a new CSV or watch episodes, continuing a trainer's prior scores."""
         super().__init__(env)
         self._watch_every = None if watch_every is None else index(watch_every)
         self._hold_on_loss = hold_on_loss
@@ -40,10 +42,19 @@ class EpisodeMonitor(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
         self._viewer: Dashboard | None = None
         self._history = ScoreHistory()
         self._episode = 0
+        self._starting_length: int | None = None
+        for episode, apples in previous_scores:
+            self._history.add(episode, apples)
+            self._episode = episode
+        self._closed = False
         # Line buffering makes each completed row available as soon as it is written.
-        self._file = open(csv_path, "x", encoding="utf-8", newline="", buffering=1)
-        self._writer = csv.writer(self._file)
-        self._writer.writerow(("episode", "apples", "moves", "episode_return", "end_reason"))
+        self._file = (
+            open(csv_path, "x", encoding="utf-8", newline="", buffering=1)
+            if csv_path is not None else None
+        )
+        self._writer = csv.writer(self._file) if self._file is not None else None
+        if self._writer is not None:
+            self._writer.writerow(("episode", "apples", "moves", "episode_return", "end_reason"))
 
     def reset(
         self, *, seed: int | None = None, options: dict[str, Any] | None = None
@@ -71,7 +82,7 @@ class EpisodeMonitor(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
         """Apply the caller's action and log the result when it ends the episode."""
         self._require_open()
         self._check_window()
-        if self._episode == 0:
+        if self._starting_length is None:
             raise gym.error.ResetNeeded("Call EpisodeMonitor.reset() to start the first episode")
         result = self.env.step(action)
         _, reward, terminated, truncated, info = result
@@ -80,9 +91,10 @@ class EpisodeMonitor(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
         if terminated or truncated:
             # Only the ending step writes. SnakeEnv counts the fatal attempt in
             # moves even though the body stays on the last valid board.
-            self._writer.writerow(
-                (self._episode, apples, info["moves"], self._episode_return, info["end_reason"])
-            )
+            if self._writer is not None:
+                self._writer.writerow(
+                    (self._episode, apples, info["moves"], self._episode_return, info["end_reason"])
+                )
             if self._watch_every is not None:
                 self._history.add(self._episode, apples)
         # The board follows every live move. The chart gains a score only at completion.
@@ -109,11 +121,13 @@ class EpisodeMonitor(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
     def close(self) -> None:
         """Close the CSV and the wrapped game, discarding any unfinished episode."""
         self._close_viewer()
+        self._closed = True
         try:
-            self._file.close()
+            if self._file is not None:
+                self._file.close()
         finally:
             super().close()
 
     def _require_open(self) -> None:
-        if self._file.closed:
+        if self._closed:
             raise gym.error.ClosedEnvironmentError("This episode monitor is closed")

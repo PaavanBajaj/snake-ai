@@ -31,6 +31,7 @@ def parser_for(kind):
     parser.add_argument("--run-dir", type=Path, default=CHECKPOINTS / kind)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--save-every", type=int, default=SAVE_EVERY)
+    parser.add_argument("--watch-every", type=int, metavar="N", help="show every Nth training episode in Pygame")
     parser.add_argument("--seed", type=int)
     if kind == "dqn":
         parser.add_argument("--device", choices=("cpu", "mps", "cuda", "auto"), default="cpu")
@@ -57,6 +58,8 @@ def train(kind, argv=None):
     args = parser_for(kind).parse_args(argv)
     if args.episodes < 1 or args.save_every < 1:
         raise ValueError("episodes and save-every must be positive")
+    if args.watch_every is not None and args.watch_every < 1:
+        raise ValueError("watch-every must be positive")
     args.run_dir.mkdir(parents=True, exist_ok=True)
     with FileLock(args.run_dir / ".snake-run.lock", timeout=0):
         return train_run(kind, args)
@@ -94,6 +97,16 @@ def train_run(kind, args):
     recent = deque((row["score"] for row in history[-AVERAGE_WINDOW:]), maxlen=AVERAGE_WINDOW)
     best = history[-1]["best_score"] if history else 0
     env = SnakeEnv(game.width, game.height)
+    if args.watch_every is not None:
+        from visualization import EpisodeMonitor
+
+        # The trainer already owns training.csv. Seed the viewer with completed
+        # scores so resuming keeps the chart and watch interval on the same episode.
+        env = EpisodeMonitor(
+            env,
+            watch_every=args.watch_every,
+            previous_scores=((row["episode"], row["score"]) for row in history),
+        )
     interrupted = False
 
     def stop_after_episode(signum, frame):

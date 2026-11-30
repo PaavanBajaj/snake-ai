@@ -27,7 +27,7 @@ HINTS = {
 }
 
 
-def _play(env: SnakeEnv, interval_ms: int, seed: int | None) -> None:
+def _play(env: SnakeEnv, interval_ms: int, seed: int | None, *, hold_on_loss: bool) -> None:
     screen = pygame.display.set_mode(CANVAS)
     pygame.display.set_caption("Keyboard play")
     view = Scoreboard("Keyboard play")
@@ -77,7 +77,7 @@ def _play(env: SnakeEnv, interval_ms: int, seed: int | None) -> None:
             pending_action = 0
             if terminated or truncated:
                 reason = info["end_reason"]
-                status = LOST if reason in ("wall", "body") else END_STATUS[reason]
+                status = LOST if hold_on_loss and reason in ("wall", "body") else END_STATUS[reason]
         elif event.type != pygame.WINDOWEXPOSED:
             continue
         # Only play runs a clock. Clear queued ticks when stopping and
@@ -94,6 +94,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--speed", type=int, default=8, help="Target moves per second (1 to 30, default 8).")
     parser.add_argument("--seed", type=int, help="Seed the first game's apple placement.")
+    parser.add_argument("--hold-on-loss", action="store_true", help="wait for Escape after a collision in the club demo")
     args = parser.parse_args(argv)
     if not 1 <= args.speed <= 30:
         parser.error("--speed must be between 1 and 30 moves per second")
@@ -104,7 +105,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     with SnakeEnv(max_moves_without_food=None) as env:
         try:
             pygame.display.init()
-            _play(env, interval_ms, args.seed)
+            _play(env, interval_ms, args.seed, hold_on_loss=args.hold_on_loss)
         finally:
             pygame.quit()
 

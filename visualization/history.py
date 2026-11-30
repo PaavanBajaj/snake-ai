@@ -22,10 +22,26 @@ class ScoreHistory:
             self.means.append((episode, total / WINDOW))
 
     @classmethod
-    def from_csv(cls, path: str | PathLike[str]) -> "ScoreHistory":
-        """Read the episode number and apple count from every completed row."""
+    def from_csv(cls, path: str | PathLike[str], *, agent: str | None = None) -> "ScoreHistory":
+        """Read a monitor or trainer log, or one agent's episodes from a benchmark."""
         history = cls()
         with open(path, newline="", encoding="utf-8") as source:
-            for row in csv.DictReader(source):
-                history.add(int(row["episode"]), int(row["apples"]))
+            rows = csv.DictReader(source)
+            columns = rows.fieldnames or []
+            score = "apples" if "apples" in columns else "score"
+            if "episode" not in columns or score not in columns:
+                raise ValueError("Expected an episode CSV with episode and apples or score columns")
+            if agent is not None and "agent" not in columns:
+                raise ValueError("--agent selects a policy from a benchmark episode CSV")
+            agents_seen: set[str] = set()
+            for row in rows:
+                if "agent" in row:
+                    agents_seen.add(row["agent"])
+                    if agent is not None and row["agent"] != agent:
+                        continue
+                history.add(int(row["episode"]), int(row[score]))
+            if agent is None and len(agents_seen) > 1:
+                raise ValueError("Choose one policy with --agent: " + ", ".join(sorted(agents_seen)))
+            if agent is not None and agent not in agents_seen:
+                raise ValueError(f"No episodes for {agent!r} in this benchmark")
         return history

@@ -103,11 +103,16 @@ def render_chart(history: ScoreHistory) -> pygame.Surface:
 
 
 def main() -> None:
-    """Open the completed score chart from an EpisodeMonitor CSV until its window closes."""
+    """Open a score chart for completed episodes until its window closes."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("csv", help="episode CSV written by EpisodeMonitor")
+    parser.add_argument("csv", help="episode CSV from the monitor, trainer, or benchmark")
+    parser.add_argument("--agent", help="select a policy from a multi-agent benchmark")
     args = parser.parse_args()
-    chart = render_chart(ScoreHistory.from_csv(args.csv))
+    try:
+        history = ScoreHistory.from_csv(args.csv, agent=args.agent)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    chart = render_chart(history)
     pygame.display.init()
     try:
         screen = pygame.display.set_mode(chart.get_size())

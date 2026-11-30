@@ -43,7 +43,7 @@ PY
 
 run_choice() {
     case "$1" in
-        1) "$py" -m visualization.keyboard --speed 5 --seed 15 ;;
+        1) "$py" -m visualization.keyboard --speed 5 --seed 15 --hold-on-loss ;;
         2) watch_agent random ;;
         3) watch_agent astar ;;
         4) watch_agent qlearning ;;
