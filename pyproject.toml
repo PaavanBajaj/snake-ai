@@ -11,6 +11,11 @@ dependencies = ["gymnasium>=1.1,<2", "numpy>=1.21"]
 
 [tool.setuptools]
 packages = ["environment", "snake_ai", "visualization"]
+include-package-data = false
+
+# Keep the original Python import path when installing the environment.
+[tool.setuptools.package-dir]
+snake_ai = "environment/compat/snake_ai"
 
 [tool.setuptools.package-data]
 environment = ["py.typed"]
