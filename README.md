@@ -1,6 +1,10 @@
 # Snake AI
 
-`SnakeEnv` is a headless Gymnasium environment. Each call to `step` attempts one cell of movement.
+`SnakeEnv` is a headless Gymnasium environment. Each call to `step` attempts one cell of movement. The game mechanics, board state, and rewards live in `environment/`.
+
+## View the Scoreboard layout
+
+Open [the Scoreboard preview](visualization/index.html) from a downloaded checkout. The frame selector shows the nine approved keyboard and dashboard states. The preview opens offline in a browser. [Design measurements and selection](https://github.com/PaavanBajaj/snake-ai/issues/3#issuecomment-7265441832).
 
 ## Run an episode
 
@@ -16,7 +20,7 @@ Run this example in the same shell. The environment seed controls apple placemen
 
 ```sh
 python - <<'PY'
-from snake_ai import SnakeEnv
+from environment import SnakeEnv
 
 env = SnakeEnv()
 observation, info = env.reset(seed=15)
@@ -31,7 +35,7 @@ env.close()
 PY
 ```
 
-To replay a game, reset with its seed and board settings, then pass the recorded actions to `step` in order.
+To replay a game, reset with its seed and board settings, then pass the recorded actions to `step` in order. The earlier `from snake_ai import SnakeEnv` import also works.
 
 ## Agent interface
 
@@ -47,13 +51,5 @@ To replay a game, reset with its seed and board settings, then pass the recorded
 Run Gymnasium's checker in the activated environment.
 
 ```sh
-python -c 'from gymnasium.utils.env_checker import check_env; from snake_ai import SnakeEnv; check_env(SnakeEnv(), skip_render_check=True)'
-```
-
-For development, run the type checker and replay tests from the repository root.
-
-```sh
-python -m pip install -e '.[dev]'
-python -m mypy
-python -m pytest -q
+python -c 'from gymnasium.utils.env_checker import check_env; from environment import SnakeEnv; check_env(SnakeEnv(), skip_render_check=True)'
 ```

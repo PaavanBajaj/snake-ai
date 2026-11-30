@@ -9,12 +9,10 @@ description = "A headless Snake environment for Gymnasium"
 requires-python = ">=3.10"
 dependencies = ["gymnasium>=1.1,<2", "numpy>=1.21"]
 
-[project.optional-dependencies]
-dev = ["mypy>=1.11", "pytest>=8"]
+[tool.setuptools]
+packages = ["environment", "snake_ai", "visualization"]
 
-[tool.setuptools.packages.find]
-where = ["src"]
-
-[tool.mypy]
-files = ["src", "tests"]
-strict = true
+[tool.setuptools.package-data]
+environment = ["py.typed"]
+snake_ai = ["py.typed"]
+visualization = ["index.html", "frames/scoreboard-*.svg"]
