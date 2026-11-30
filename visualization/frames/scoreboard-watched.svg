@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-labelledby="title">
+<title id="title">scoreboard, watched episode 50</title>
+<style>
+    text{fill:#FFFFFF;font-family:Helvetica Neue, Arial, sans-serif}
+    .title,.status{font-family:DIN Condensed, Impact, Liberation Sans Narrow, sans-serif;font-weight:700}
+    .label,.axis{font-family:Menlo, Consolas, DejaVu Sans Mono, monospace;fill:#BBC0B6}
+    .label{letter-spacing:1.2px;font-weight:600}
+    .value{font-family:DIN Condensed, Impact, Liberation Sans Narrow, sans-serif;font-weight:700;font-variant-numeric:tabular-nums lining-nums}
+    .control{font-family:Helvetica Neue, Arial, sans-serif;fill:#BBC0B6}
+  </style>
+<rect width="960" height="640" fill="#000"/>
+<text x="40" y="83" class="title" font-size="64" text-anchor="start" textLength="285" lengthAdjust="spacingAndGlyphs">Score history</text>
+<text x="660" y="79" class="title" font-size="41" text-anchor="start" textLength="241" lengthAdjust="spacingAndGlyphs">Watched episode</text>
+<path d="M40 101.5h880" fill="none" stroke="#66705E" stroke-width="1" />
+<text x="40" y="167" class="axis" font-size="15" text-anchor="start">Apples</text>
+<text x="600" y="554" class="axis" font-size="15" text-anchor="end">Completed episode</text>
+<path d="M40 139h28" fill="none" stroke="#AAB49E" stroke-width="1.8" />
+<text x="76" y="144" class="axis" font-size="14" text-anchor="start">Score</text>
+<path d="M152 139h30" fill="none" stroke="#C6FC58" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="190" y="144" class="axis" font-size="14" text-anchor="start">20-ep mean</text>
+<path d="M72 483 L72,483 82.92,434 93.83,458.5 104.75,409.5 115.67,483 126.58,434 137.5,385 148.42,458.5 159.33,409.5 170.25,434 181.17,483 192.08,360.5 203,409.5 213.92,458.5 224.83,385 235.75,434 246.67,360.5 257.58,409.5 268.5,458.5 279.42,336 290.33,434 301.25,385 312.17,409.5 323.08,311.5 334,385 344.92,434 355.83,360.5 366.75,287 377.67,409.5 388.58,336 399.5,360.5 410.42,385 421.33,262.5 432.25,360.5 443.17,409.5 454.08,311.5 465,385 475.92,287 486.83,336 497.75,360.5 508.67,238 519.58,385 530.5,311.5 541.42,336 552.33,262.5 563.25,360.5 574.17,189 585.08,311.5 596,287 L596 483Z" fill="#10150D"/>
+<path d="M72 483H596" fill="none" stroke="#66705E" stroke-width="1" />
+<text x="60" y="487" class="axis" font-size="14" text-anchor="end">0</text>
+<path d="M72 385H596" fill="none" stroke="#2B3029" stroke-width="1" />
+<text x="60" y="389" class="axis" font-size="14" text-anchor="end">4</text>
+<path d="M72 287H596" fill="none" stroke="#2B3029" stroke-width="1" />
+<text x="60" y="291" class="axis" font-size="14" text-anchor="end">8</text>
+<path d="M72 189H596" fill="none" stroke="#2B3029" stroke-width="1" />
+<text x="60" y="193" class="axis" font-size="14" text-anchor="end">12</text>
+<path d="M72 483v5" fill="none" stroke="#66705E" stroke-width="1" />
+<text x="72" y="508" class="axis" font-size="14" text-anchor="middle">1</text>
+<path d="M170.25 483v5" fill="none" stroke="#66705E" stroke-width="1" />
+<text x="170.25" y="508" class="axis" font-size="14" text-anchor="middle">10</text>
+<path d="M279.42 483v5" fill="none" stroke="#66705E" stroke-width="1" />
+<text x="279.42" y="508" class="axis" font-size="14" text-anchor="middle">20</text>
+<path d="M388.58 483v5" fill="none" stroke="#66705E" stroke-width="1" />
+<text x="388.58" y="508" class="axis" font-size="14" text-anchor="middle">30</text>
+<path d="M497.75 483v5" fill="none" stroke="#66705E" stroke-width="1" />
+<text x="497.75" y="508" class="axis" font-size="14" text-anchor="middle">40</text>
+<path d="M596 483v5" fill="none" stroke="#66705E" stroke-width="1" />
+<text x="596" y="508" class="axis" font-size="14" text-anchor="middle">49</text>
+<polyline points="72,483 82.92,434 93.83,458.5 104.75,409.5 115.67,483 126.58,434 137.5,385 148.42,458.5 159.33,409.5 170.25,434 181.17,483 192.08,360.5 203,409.5 213.92,458.5 224.83,385 235.75,434 246.67,360.5 257.58,409.5 268.5,458.5 279.42,336 290.33,434 301.25,385 312.17,409.5 323.08,311.5 334,385 344.92,434 355.83,360.5 366.75,287 377.67,409.5 388.58,336 399.5,360.5 410.42,385 421.33,262.5 432.25,360.5 443.17,409.5 454.08,311.5 465,385 475.92,287 486.83,336 497.75,360.5 508.67,238 519.58,385 530.5,311.5 541.42,336 552.33,262.5 563.25,360.5 574.17,189 585.08,311.5 596,287" fill="none" stroke="#AAB49E" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="279.42,424.2 290.33,421.75 301.25,419.3 312.17,416.85 323.08,411.95 334,407.05 344.92,407.05 355.83,405.82 366.75,397.25 377.67,397.25 388.58,392.35 399.5,386.23 410.42,387.45 421.33,380.1 432.25,375.2 443.17,376.43 454.08,370.3 465,371.52 475.92,365.4 486.83,359.27 497.75,360.5 508.67,350.7 519.58,350.7 530.5,345.8 541.42,347.02 552.33,340.9 563.25,337.23 574.17,328.65 585.08,329.88 596,323.75" fill="none" stroke="#C6FC58" stroke-width="3" stroke-dasharray="7 5"/>
+<circle cx="596" cy="287" r="3.5" fill="#000" stroke="#AAB49E" stroke-width="1.8"/>
+<text x="660" y="179" class="label" font-size="13" text-anchor="start">EPISODE</text>
+<text x="920" y="189" class="value" font-size="80" text-anchor="end">50</text>
+<g aria-label="Board" transform="translate(660 223)">
+<path d="M26.5 0v260 M52.5 0v260 M78.5 0v260 M104.5 0v260 M130.5 0v260 M156.5 0v260 M182.5 0v260 M208.5 0v260 M234.5 0v260 M0 26.5h260 M0 52.5h260 M0 78.5h260 M0 104.5h260 M0 130.5h260 M0 156.5h260 M0 182.5h260 M0 208.5h260 M0 234.5h260" fill="none" stroke="#2B3029" stroke-width="1" stroke-dasharray="2 4"/><rect x=".5" y=".5" width="259" height="259" fill="none" stroke="#66705E"/>
+<path d="M247,143 L221,143 L195,143 L195,169 L169,169 L143,169" fill="none" stroke="#DDE4D2" stroke-width="12.74" />
+<g transform="translate(208 130) scale(26)"><rect x=".13" y=".13" width=".74" height=".74" fill="#DDE4D2"/></g>
+<g transform="translate(182 130) scale(26)"><rect x=".13" y=".13" width=".74" height=".74" fill="#DDE4D2"/></g>
+<g transform="translate(182 156) scale(26)"><rect x=".13" y=".13" width=".74" height=".74" fill="#DDE4D2"/></g>
+<g transform="translate(156 156) scale(26)"><rect x=".13" y=".13" width=".74" height=".74" fill="#DDE4D2"/></g>
+<g transform="translate(130 156) scale(26)"><rect x=".13" y=".13" width=".74" height=".74" fill="#DDE4D2"/></g>
+<g transform="translate(234 130) scale(26)"><g transform="rotate(0 .5 .5)"><path d="M.12 .13H.56L.89 .5 .56 .87H.12Z" fill="#FFFFFF"/><path d="M.46 .25h.1v.1h-.1z M.46 .65h.1v.1h-.1z"/></g></g>
+<g transform="translate(78 52) scale(26)"><path d="M.5 .22 .78 .5 .5 .78 .22 .5Z" fill="none" stroke="#C6FC58" stroke-width="0.076" /></g>
+</g>
+<text x="660" y="525" class="label" font-size="13" text-anchor="start">APPLES</text><text x="660" y="592" class="value" font-size="70" text-anchor="start">3</text>
+<text x="798" y="525" class="label" font-size="13" text-anchor="start">MOVES</text><text x="798" y="592" class="value" font-size="70" text-anchor="start">24</text>
+</svg>
