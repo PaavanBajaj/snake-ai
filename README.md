@@ -28,7 +28,7 @@ python -m pip install '.[viewer]'
 python -m visualization.keyboard
 ```
 
-The snake starts facing right and waits for a legal direction. Use the **arrow keys** or **WASD** to start and steer. Each tick accepts one turn and ignores direct reversals. **Space** pauses or resumes, **R** restarts a live game, and **Esc** or the window close button exits. After a collision, the board shows the impact mark and final move count until you dismiss the loss screen.
+The snake starts facing right and waits for a legal direction. Use the **arrow keys** or **WASD** to start and steer. Each tick accepts one turn and ignores direct reversals. **Space** pauses or resumes. After a collision, the impact mark and final move count stay on screen. **R** starts a fresh game, including after a loss in standalone play. **Esc** or the window close button exits. In the club menu, press **Esc** after a loss to return to the menu.
 
 The default speed is 8 moves per second. Use `--speed` to choose a whole number from 1 to 30. For a slower game with repeatable apple placement, run `python -m visualization.keyboard --speed 2 --seed 15`.
 
@@ -69,11 +69,19 @@ with open(csv_path, newline="", encoding="utf-8") as output:
 PY
 ```
 
-Keep the wrapper, reset, step, and end-flag check when you plug in your policy. Each completed episode writes one row. `episode` counts resets starting at 1, `apples` counts apples eaten, `moves` includes the fatal attempt, and `episode_return` sums all rewards. `end_reason` is `wall`, `body`, `win`, or `no_food`. Resetting or closing partway through a game omits that episode from the CSV.
+Keep the wrapper, reset, step, and end-flag check when you plug in your policy. Each completed episode writes one row. `episode` counts resets starting at 1, `apples` counts apples eaten, `moves` includes the fatal attempt, and `episode_return` sums all rewards. `end_reason` records a collision, win, no-food timeout, or a configured step limit. Resetting or closing partway through a game omits that episode from the CSV.
 
 For a run without logging, use `with SnakeEnv() as env:` and the same reset and step loop. To replay a game, reset with its seed and board settings, then pass the recorded actions to `step` in order. The earlier `from snake_ai import SnakeEnv` import also works.
 
 ## Watch selected episodes and reopen the chart
+
+To watch the actual DQN train, install the agent and viewer extras and run the trainer from the repository root. Use a fresh run directory or add `--resume` to continue it. The same options work with `training.train_q`.
+
+```sh
+python -m pip install '.[agents,viewer]'
+python -m training.train_dqn --episodes 100 --watch-every 50 --run-dir checkpoints/dqn
+python -m visualization.plot checkpoints/dqn/training.csv
+```
 
 In the activated environment, run the sampled-action demo with a new CSV filename.
 
@@ -118,7 +126,7 @@ Your loop chooses each action and calls `env.step(action)`. Pass the resulting s
 - `env.state` is an immutable snapshot with `width`, `height`, head-first `body`, `heading` as a unit vector, and `food`. Coordinates start at the top left. Positive x points right and positive y points down. On an ordinary move, the head can enter the departing tail cell.
 - Eating earns +1, collisions earn −1, and other moves earn 0. A collision or a full board sets `terminated`. On a full board, `food` is `None`.
 - By default, four times the board area in consecutive moves without food sets `truncated`. Eating restarts the count. Pass a positive `max_moves_without_food` to change the limit or `None` to disable it for keyboard play.
-- `info["moves"]` counts every attempted move, including a fatal one. `info["end_reason"]` is `None` during play and one of `"wall"`, `"body"`, `"win"`, or `"no_food"` at the end. On collision, `info["attempted_cell"]` gives the target and `env.state` retains the last valid board.
+- `info["moves"]` counts every attempted move, including a fatal one. `info["end_reason"]` is `None` during play and one of `"wall"`, `"body"`, `"win"`, `"no_food"`, or `"step_limit"` at the end. Use `reset(options={"max_steps": 1000})` to cap a single episode. Reaching the cap on a live board sets `truncated=True`. On collision, `info["attempted_cell"]` gives the target and `env.state` retains the last valid board.
 
 ## Verify the environment
 

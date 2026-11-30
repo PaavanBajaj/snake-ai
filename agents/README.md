@@ -46,6 +46,10 @@ python -m training.train_dqn --episodes 2000
 python -m training.train_dqn --resume --episodes 2500
 ```
 
+Add `--watch-every 50` to either trainer to watch every move of every 50th training episode, including exploratory turns. Use `1` to watch every episode. The other episodes run headlessly. Resumed runs keep the episode numbering and score history. Training time for watched runs includes time spent displaying frames.
+
+Open a training run's apple chart with `python -m visualization.plot checkpoints/dqn/training.csv`. To chart one policy from the shared benchmark, use `python -m visualization.plot results/club/episodes.csv --agent dqn`.
+
 The default run directories are `checkpoints/qlearning` and `checkpoints/dqn`. To keep multiple runs, supply a different `--run-dir` for each. Resume uses the saved board, seed, hyperparameters, exploration state and, for DQN, replay memory, target network and optimizer. The episode count is the total to reach. Each completed episode uses the base seed plus its zero-based index. Ctrl-C finishes the current episode and saves a consistent checkpoint. The checkpoint and `training.csv` are written every 50 episodes and on exit. The CSV records apples, reward, attempted moves, end reason, best score, trailing 50-episode mean, epsilon used, and accumulated training seconds.
 
 Both learners receive the game's +1 for an apple, −1 for collision, and 0 for other moves. A win or collision ends the Bellman target at the immediate reward. The built-in no-food timeout and the runner's step cap truncate a live state, so its target includes the discounted future value. Exploration decays once per completed training episode. `make_agent` and checkpoint loading default to greedy evaluation. Use `training=True` to learn, or `agent.set_training(False)` to switch an existing learner to evaluation. `agent.stats()` returns the effective epsilon, update count, mode, logged episode count and training time. Baselines return an empty stats dictionary.

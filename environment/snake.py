@@ -54,8 +54,14 @@ class SnakeEnv(gym.Env[Observation, np.int64]):
     def reset(
         self, *, seed: int | None = None, options: dict[str, Any] | None = None
     ) -> tuple[Observation, dict[str, Any]]:
-        """Start a new game and optionally seed its apple placements."""
+        """Start a game. An optional max_steps in options caps this episode only."""
+        max_steps = (options or {}).get("max_steps")
+        if max_steps is not None:
+            max_steps = index(max_steps)
+            if max_steps < 1:
+                raise ValueError("max_steps must be positive")
         super().reset(seed=seed)
+        self._max_steps = max_steps
         x, y = self._width // 2, self._height // 2
         body = ((x, y), (x - 1, y), (x - 2, y))
         self._state = SnakeState(
@@ -99,6 +105,10 @@ class SnakeEnv(gym.Env[Observation, np.int64]):
             info["end_reason"] = "win"
         elif truncated:
             info["end_reason"] = "no_food"
+        elif self._max_steps is not None and self._moves >= self._max_steps:
+            # Report the runner's limit on the actual last step so wrappers see it too.
+            truncated = True
+            info["end_reason"] = "step_limit"
         self._done = terminated or truncated
         reward = rewards.APPLE if ate else rewards.MOVE
         return self._state.observation(), reward, terminated, truncated, info

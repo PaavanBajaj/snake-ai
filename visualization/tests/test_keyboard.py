@@ -155,7 +155,7 @@ def test_wall_holds_the_fatal_move_until_escape(monkeypatch: pytest.MonkeyPatch)
             assert pixels(screen) == pixels(expected)
             yield key(pygame.K_ESCAPE)
 
-    run_session(monkeypatch, inputs())
+    run_session(monkeypatch, inputs(), "--hold-on-loss")
 
 
 def test_keyboard_can_steer_past_the_training_cutoff(monkeypatch: pytest.MonkeyPatch) -> None:
