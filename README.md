@@ -6,10 +6,14 @@ Play, train, or compare the four agents using the [club agent guide](agents/READ
 
 ## Run the club demo on a Mac
 
-From the repository root, set up Python and open the menu.
+From the repository root, install the dependencies once with Python 3.10 or newer.
 
-JUST RUN THIS COMMAND: zsh "$HOME/Documents/Codex/2026-11-29/the-github-link-is-https-github/outputs/Test SnakeAI.command"
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install '.[agents,test,viewer]'
+```
 
+Then double-click `Test SnakeAI.command` in Finder or run `"./Test SnakeAI.command"` from the repository root.
 
 Choose **1** to play with the keyboard, **2–5** to watch an agent, **6** to benchmark all four, **7** to run the tests, or **8** for a short training run. A collision in keyboard play or a watched agent demo leaves the final board on screen. Press **Escape** to return to the menu. Demo scores and training logs are saved under `results/demo-runs/`.
 
