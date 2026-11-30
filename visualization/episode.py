@@ -3,11 +3,7 @@
 import pygame
 
 from environment import SnakeEnv
-from .scoreboard import CANVAS, Scoreboard
-
-END_STATUS = {
-    "wall": "Wall hit", "body": "Body hit", "win": "Board cleared", "no_food": "Move limit",
-}
+from .scoreboard import CANVAS, END_STATUS, Scoreboard
 
 
 def main() -> None:
