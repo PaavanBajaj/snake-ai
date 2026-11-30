@@ -10,7 +10,8 @@ dist/
 tests/
 design/
 
-# Ship the runtime board smoke so contributors can replay the rendering checks.
+# Ship the runtime rendering checks alongside the Pygame viewer.
 !visualization/tests/
 visualization/tests/*
 !visualization/tests/test_board.py
+!visualization/tests/test_dashboard.py

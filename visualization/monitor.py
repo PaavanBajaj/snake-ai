@@ -1,14 +1,19 @@
-"""Headless episode logging for a caller-driven Snake game."""
+"""Log a caller-driven Snake run and optionally watch selected episodes."""
 
 import csv
+from operator import index
 from os import PathLike
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import gymnasium as gym
 import numpy as np
 
 from environment import SnakeEnv
 from environment.state import Observation
+from .history import ScoreHistory
+
+if TYPE_CHECKING:
+    from .dashboard import Dashboard
 
 
 class EpisodeMonitor(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
@@ -22,9 +27,16 @@ class EpisodeMonitor(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
 
     env: SnakeEnv
 
-    def __init__(self, env: SnakeEnv, csv_path: str | PathLike[str]) -> None:
-        """Create a new CSV at csv_path. An existing file raises FileExistsError."""
+    def __init__(
+        self, env: SnakeEnv, csv_path: str | PathLike[str], *, watch_every: int | None = None
+    ) -> None:
+        """Create a new CSV. Pass a positive watch interval to open the optional viewer."""
         super().__init__(env)
+        self._watch_every = None if watch_every is None else index(watch_every)
+        if self._watch_every is not None and self._watch_every < 1:
+            raise ValueError("watch_every must be positive")
+        self._viewer: Dashboard | None = None
+        self._history = ScoreHistory()
         self._episode = 0
         # Line buffering makes each completed row available as soon as it is written.
         self._file = open(csv_path, "x", encoding="utf-8", newline="", buffering=1)
@@ -36,32 +48,62 @@ class EpisodeMonitor(gym.Wrapper[Observation, np.int64, Observation, np.int64]):
     ) -> tuple[Observation, dict[str, Any]]:
         """Start the next numbered episode and return the game's reset result."""
         self._require_open()
+        self._check_window()
         result = self.env.reset(seed=seed, options=options)
         # Each successful reset starts a new count, even after an abandoned game.
         self._episode += 1
         self._starting_length = len(self.env.state.body)
         self._episode_return = 0
+        # Reset numbers start at one, so interval 50 first opens a window at 50.
+        if self._watch_every is not None and self._episode % self._watch_every == 0:
+            if self._viewer is None:
+                from .dashboard import Dashboard  # Logging-only runs never import Pygame.
+
+                self._viewer = Dashboard()
+            self._viewer.present(self.env.state, result[1], self._episode, 0, self._history)
+        else:
+            self._close_viewer()
         return result
 
     def step(self, action: int | np.int64) -> tuple[Observation, int, bool, bool, dict[str, Any]]:
         """Apply the caller's action and log the result when it ends the episode."""
         self._require_open()
+        self._check_window()
         if self._episode == 0:
             raise gym.error.ResetNeeded("Call EpisodeMonitor.reset() to start the first episode")
         result = self.env.step(action)
         _, reward, terminated, truncated, info = result
         self._episode_return += reward
+        apples = len(self.env.state.body) - self._starting_length
         if terminated or truncated:
             # Only the ending step writes. SnakeEnv counts the fatal attempt in
             # moves even though the body stays on the last valid board.
-            apples = len(self.env.state.body) - self._starting_length
             self._writer.writerow(
                 (self._episode, apples, info["moves"], self._episode_return, info["end_reason"])
             )
+            if self._watch_every is not None:
+                self._history.add(self._episode, apples)
+        # The board follows every live move. The chart gains a score only at completion.
+        if self._viewer is not None:
+            self._viewer.present(self.env.state, info, self._episode, apples, self._history)
         return result
+
+    def _close_viewer(self) -> None:
+        if self._viewer is not None:
+            self._viewer.close()
+            self._viewer = None
+
+    def _check_window(self) -> None:
+        if self._viewer is not None and self._viewer.close_requested():
+            # A window close ends all future viewings. The caller still owns a live
+            # environment and needs the CSV row for the game currently on screen.
+            self._close_viewer()
+            self._watch_every = None
+            self._history = ScoreHistory()
 
     def close(self) -> None:
         """Close the CSV and the wrapped game, discarding any unfinished episode."""
+        self._close_viewer()
         try:
             self._file.close()
         finally:

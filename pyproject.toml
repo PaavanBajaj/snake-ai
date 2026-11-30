@@ -23,4 +23,4 @@ snake_ai = "environment/compat/snake_ai"
 [tool.setuptools.package-data]
 environment = ["py.typed"]
 snake_ai = ["py.typed"]
-visualization = ["py.typed", "index.html", "frames/scoreboard-*.svg", "frames/episode-seed-15.png"]
+visualization = ["py.typed", "index.html", "frames/scoreboard-*.svg", "frames/*.png"]
