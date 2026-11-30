@@ -1,57 +1,6 @@
-// Static design fixtures only. Coordinates are zero-based from the top left, head first.
-type Cell = readonly [number, number];
+import { type Cell, frames, scores, type State, trailingMeans } from "./fixtures.ts";
+
 type Box = readonly [x: number, y: number, width: number, height: number];
-type State = {
-  size: Cell;
-  snake: readonly [Cell, Cell, Cell, ...Cell[]];
-  food: Cell | null;
-  moves: number;
-  status: string;
-  hint: readonly string[];
-  impact?: Cell;
-  episode?: number;
-};
-
-const start: State = {
-  size: [10, 10],
-  snake: [[5, 5], [4, 5], [3, 5]],
-  food: [3, 2], moves: 0, status: "Ready", hint: ["Arrows / WASD to start"],
-};
-const active: State = {
-  ...start,
-  snake: [[9, 5], [8, 5], [7, 5], [7, 6], [6, 6], [5, 6]],
-  moves: 24, status: "Playing", hint: ["Arrows / WASD steer", "Space pauses"],
-};
-const terminalHint = ["R restarts", "Esc quits"];
-const frames: Record<string, State> = {
-  start, active,
-  // The fatal attempt counts. Both the pause and wall hit retain the live geometry.
-  wall: { ...active, moves: 25, impact: [10, 5], status: "Wall hit", hint: terminalHint },
-  paused: { ...active, status: "Paused", hint: ["Space to resume"] },
-  body: {
-    ...active, snake: [[6, 5], [6, 6], [5, 6], [5, 5], [5, 4], [4, 4]],
-    moves: 28, impact: [5, 5], status: "Body hit", hint: terminalHint,
-  },
-  narrow: {
-    ...active, size: [4, 2], snake: [[1, 0], [2, 0], [3, 0], [3, 1]],
-    food: [0, 1], moves: 4,
-  },
-  win: {
-    ...active, size: [5, 3],
-    snake: [[4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [0, 1], [1, 1], [2, 1],
-            [3, 1], [4, 1], [4, 2], [3, 2], [2, 2], [1, 2], [0, 2]],
-    food: null, moves: 37, status: "Board cleared", hint: terminalHint,
-  },
-  watched: { ...active, episode: 50 },
-  empty: { ...start, episode: 1 },
-};
-
-// One apple count per completed episode, including headless games. Episode 50 is live.
-const scores = [
-  0, 2, 1, 3, 0, 2, 4, 1, 3, 2, 0, 5, 3, 1, 4, 2, 5, 3, 1, 6,
-  2, 4, 3, 7, 4, 2, 5, 8, 3, 6, 5, 4, 9, 5, 3, 7, 4, 8, 6, 5,
-  10, 4, 7, 6, 9, 5, 12, 7, 8,
-];
 type Option = "a" | "b" | "c";
 const names: Record<Option, string> = {
   a: "Board with a right rail", b: "Stacked board and chart", c: "History-first dashboard",
@@ -143,11 +92,7 @@ function chart([x, y, w, h]: Box, completed: readonly number[]) {
     parts.push(label(roundCoord((left + right) / 2), roundCoord((top + bottom) / 2), "No completed episodes", 16, ink.secondary, "middle"));
   } else {
     const raw = completed.map((score, i) => `${px(i + 1)},${py(score)}`);
-    // Index 19 ends the first full window. Never average an incomplete prefix.
-    const mean = completed.slice(19).map((_, i) => {
-      const sum = completed.slice(i, i + 20).reduce((a, b) => a + b, 0);
-      return `${px(i + 20)},${py(sum / 20)}`;
-    });
+    const mean = trailingMeans(completed).map((score, i) => `${px(i + 20)},${py(score)}`);
     parts.push(`<polyline points="${raw.join(" ")}" fill="none" stroke="${ink.raw}" stroke-width="1.6" stroke-linejoin="round"/>`);
     parts.push(`<polyline points="${mean.join(" ")}" fill="none" stroke="${ink.lime}" stroke-width="2.6" ${dash}/>`);
   }

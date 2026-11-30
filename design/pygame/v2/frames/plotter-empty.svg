@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-labelledby="title">
+<title id="title">plotter, watched episode 1</title>
+<style>
+    text{fill:#FFFFFF;font-family:Helvetica Neue, Arial, sans-serif}
+    .title,.status{font-family:Menlo, Consolas, DejaVu Sans Mono, monospace;font-weight:400}
+    .label,.axis{font-family:Menlo, Consolas, DejaVu Sans Mono, monospace;fill:#A9B9B1}
+    .label{letter-spacing:1.2px;font-weight:600}
+    .value{font-family:Menlo, Consolas, DejaVu Sans Mono, monospace;font-weight:400;font-variant-numeric:tabular-nums lining-nums}
+    .control{font-family:Menlo, Consolas, DejaVu Sans Mono, monospace;fill:#A9B9B1}
+  </style>
+<rect width="960" height="640" fill="#000"/>
+<text x="40" y="70" class="title" font-size="32" text-anchor="start">Score history</text>
+<text x="660" y="70" class="title" font-size="25" text-anchor="start">Watched episode</text>
+<path d="M40 82.5h560" fill="none" stroke="#61776B" stroke-width="1" />
+<path d="M660 82.5h260" fill="none" stroke="#61776B" stroke-width="1" />
+<text x="40" y="145" class="axis" font-size="15" text-anchor="start">Apples</text>
+<text x="600" y="595" class="axis" font-size="15" text-anchor="end">Completed episode</text>
+<path d="M40 110h28" fill="none" stroke="#A2BAAF" stroke-width="1.8" />
+<text x="76" y="115" class="axis" font-size="14" text-anchor="start">Score</text>
+<path d="M152 110h30" fill="none" stroke="#82F2B7" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="190" y="115" class="axis" font-size="14" text-anchor="start">20-ep mean</text>
+<path d="M72 530H596" fill="none" stroke="#61776B" stroke-width="1" />
+<text x="60" y="534" class="axis" font-size="14" text-anchor="end">0</text>
+<path d="M72 409H596" fill="none" stroke="#39453F" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="60" y="413" class="axis" font-size="14" text-anchor="end">4</text>
+<path d="M72 288H596" fill="none" stroke="#39453F" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="60" y="292" class="axis" font-size="14" text-anchor="end">8</text>
+<path d="M72 167H596" fill="none" stroke="#39453F" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="60" y="171" class="axis" font-size="14" text-anchor="end">12</text>
+<path d="M72 530v5" fill="none" stroke="#61776B" stroke-width="1" />
+<text x="72" y="555" class="axis" font-size="14" text-anchor="middle">1</text>
+<path d="M320.21 530v5" fill="none" stroke="#61776B" stroke-width="1" />
+<text x="320.21" y="555" class="axis" font-size="14" text-anchor="middle">10</text>
+<path d="M596 530v5" fill="none" stroke="#61776B" stroke-width="1" />
+<text x="596" y="555" class="axis" font-size="14" text-anchor="middle">20</text>
+<text x="334" y="353.5" class="control" font-size="16" text-anchor="middle">No completed episodes</text>
+<text x="660" y="173" class="label" font-size="13" text-anchor="start">EPISODE</text><text x="660" y="231" class="value" font-size="45" text-anchor="start">1</text>
+<text x="751" y="173" class="label" font-size="13" text-anchor="start">APPLES</text><text x="751" y="231" class="value" font-size="45" text-anchor="start">0</text>
+<text x="842" y="173" class="label" font-size="13" text-anchor="start">MOVES</text><text x="842" y="231" class="value" font-size="45" text-anchor="start">0</text>
+<g aria-label="Board" transform="translate(660 270)">
+<path d="M26.5 0v4 M26.5 260v-4 M24.5 26.5h4 M26.5 24.5v4 M24.5 52.5h4 M26.5 50.5v4 M24.5 78.5h4 M26.5 76.5v4 M24.5 104.5h4 M26.5 102.5v4 M24.5 130.5h4 M26.5 128.5v4 M24.5 156.5h4 M26.5 154.5v4 M24.5 182.5h4 M26.5 180.5v4 M24.5 208.5h4 M26.5 206.5v4 M24.5 234.5h4 M26.5 232.5v4 M52.5 0v4 M52.5 260v-4 M50.5 26.5h4 M52.5 24.5v4 M50.5 52.5h4 M52.5 50.5v4 M50.5 78.5h4 M52.5 76.5v4 M50.5 104.5h4 M52.5 102.5v4 M50.5 130.5h4 M52.5 128.5v4 M50.5 156.5h4 M52.5 154.5v4 M50.5 182.5h4 M52.5 180.5v4 M50.5 208.5h4 M52.5 206.5v4 M50.5 234.5h4 M52.5 232.5v4 M78.5 0v4 M78.5 260v-4 M76.5 26.5h4 M78.5 24.5v4 M76.5 52.5h4 M78.5 50.5v4 M76.5 78.5h4 M78.5 76.5v4 M76.5 104.5h4 M78.5 102.5v4 M76.5 130.5h4 M78.5 128.5v4 M76.5 156.5h4 M78.5 154.5v4 M76.5 182.5h4 M78.5 180.5v4 M76.5 208.5h4 M78.5 206.5v4 M76.5 234.5h4 M78.5 232.5v4 M104.5 0v4 M104.5 260v-4 M102.5 26.5h4 M104.5 24.5v4 M102.5 52.5h4 M104.5 50.5v4 M102.5 78.5h4 M104.5 76.5v4 M102.5 104.5h4 M104.5 102.5v4 M102.5 130.5h4 M104.5 128.5v4 M102.5 156.5h4 M104.5 154.5v4 M102.5 182.5h4 M104.5 180.5v4 M102.5 208.5h4 M104.5 206.5v4 M102.5 234.5h4 M104.5 232.5v4 M130.5 0v4 M130.5 260v-4 M128.5 26.5h4 M130.5 24.5v4 M128.5 52.5h4 M130.5 50.5v4 M128.5 78.5h4 M130.5 76.5v4 M128.5 104.5h4 M130.5 102.5v4 M128.5 130.5h4 M130.5 128.5v4 M128.5 156.5h4 M130.5 154.5v4 M128.5 182.5h4 M130.5 180.5v4 M128.5 208.5h4 M130.5 206.5v4 M128.5 234.5h4 M130.5 232.5v4 M156.5 0v4 M156.5 260v-4 M154.5 26.5h4 M156.5 24.5v4 M154.5 52.5h4 M156.5 50.5v4 M154.5 78.5h4 M156.5 76.5v4 M154.5 104.5h4 M156.5 102.5v4 M154.5 130.5h4 M156.5 128.5v4 M154.5 156.5h4 M156.5 154.5v4 M154.5 182.5h4 M156.5 180.5v4 M154.5 208.5h4 M156.5 206.5v4 M154.5 234.5h4 M156.5 232.5v4 M182.5 0v4 M182.5 260v-4 M180.5 26.5h4 M182.5 24.5v4 M180.5 52.5h4 M182.5 50.5v4 M180.5 78.5h4 M182.5 76.5v4 M180.5 104.5h4 M182.5 102.5v4 M180.5 130.5h4 M182.5 128.5v4 M180.5 156.5h4 M182.5 154.5v4 M180.5 182.5h4 M182.5 180.5v4 M180.5 208.5h4 M182.5 206.5v4 M180.5 234.5h4 M182.5 232.5v4 M208.5 0v4 M208.5 260v-4 M206.5 26.5h4 M208.5 24.5v4 M206.5 52.5h4 M208.5 50.5v4 M206.5 78.5h4 M208.5 76.5v4 M206.5 104.5h4 M208.5 102.5v4 M206.5 130.5h4 M208.5 128.5v4 M206.5 156.5h4 M208.5 154.5v4 M206.5 182.5h4 M208.5 180.5v4 M206.5 208.5h4 M208.5 206.5v4 M206.5 234.5h4 M208.5 232.5v4 M234.5 0v4 M234.5 260v-4 M232.5 26.5h4 M234.5 24.5v4 M232.5 52.5h4 M234.5 50.5v4 M232.5 78.5h4 M234.5 76.5v4 M232.5 104.5h4 M234.5 102.5v4 M232.5 130.5h4 M234.5 128.5v4 M232.5 156.5h4 M234.5 154.5v4 M232.5 182.5h4 M234.5 180.5v4 M232.5 208.5h4 M234.5 206.5v4 M232.5 234.5h4 M234.5 232.5v4 M0 26.5h4 M260 26.5h-4 M0 52.5h4 M260 52.5h-4 M0 78.5h4 M260 78.5h-4 M0 104.5h4 M260 104.5h-4 M0 130.5h4 M260 130.5h-4 M0 156.5h4 M260 156.5h-4 M0 182.5h4 M260 182.5h-4 M0 208.5h4 M260 208.5h-4 M0 234.5h4 M260 234.5h-4" fill="none" stroke="#39453F" stroke-width="1" /><rect x=".5" y=".5" width="259" height="259" fill="none" stroke="#61776B"/>
+<path d="M143,143 L117,143 L91,143" fill="none" stroke="#B1CEC0" stroke-width="6.24" />
+<g transform="translate(104 130) scale(26)"><rect x=".13" y=".13" width=".74" height=".74" fill="#B1CEC0"/></g>
+<g transform="translate(78 130) scale(26)"><rect x=".13" y=".13" width=".74" height=".74" fill="#B1CEC0"/></g>
+<g transform="translate(130 130) scale(26)"><g transform="rotate(0 .5 .5)"><path d="M.12 .13H.56L.89 .5 .56 .87H.12Z" fill="#FFFFFF"/></g></g>
+<g transform="translate(78 52) scale(26)"><path d="M.5 .22 .78 .5 .5 .78 .22 .5Z" fill="none" stroke="#82F2B7" stroke-width="0.076" /></g>
+</g>
+</svg>

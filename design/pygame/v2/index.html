@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>History-first dashboard · Visual treatments</title>
+  <style>
+    /* The review controls sit outside the 960 × 640 game frame.
+       Black stage, white headings, 8 px spacing and an underline for the selected treatment. */
+    :root { color-scheme: dark; background: #000; color: #fff; font-family: "Helvetica Neue", Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    body { max-width: 1008px; margin: 0 auto; padding: 32px 24px; }
+    header, form, fieldset, .frame-field { display: flex; align-items: center; flex-wrap: wrap; }
+    header, form { justify-content: space-between; gap: 12px 24px; }
+    h1 { margin: 0; font: normal clamp(26px, 5vw, 40px)/1.15 Georgia, serif; }
+    a { color: #c9cec4; text-underline-offset: 4px; }
+    a:hover { color: white; }
+    form { margin-top: 24px; border-bottom: 1px solid #424840; }
+    fieldset { border: 0; margin: 0; padding: 0; gap: clamp(12px, 3vw, 28px); }
+    .sr-only, .treatment input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    .treatment { cursor: pointer; }
+    .treatment span { display: block; padding: 15px 0 13px; border-bottom: 2px solid transparent; color: #b2b9ae; }
+    .treatment input:checked + span { color: #fff; border-color: #fff; }
+    .treatment input:focus-visible + span, :is(a, select):focus-visible { outline: 2px solid #c9ef88; outline-offset: 3px; }
+    .frame-field { gap: 8px; font-size: 15px; }
+    select { color: #fff; background: #000; border: 1px solid #62695e; padding: 8px; font: inherit; }
+    figure { margin: 16px 0 0; }
+    img { display: block; width: 100%; height: auto; }
+    @media (max-width: 620px) {
+      body { padding: 24px 16px; }
+      form { align-items: flex-start; padding-bottom: 12px; }
+      .frame-field { flex-basis: 100%; }
+      select { min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>History-first dashboard</h1>
+    <a id="full-size" href="frames/ledger-watched.svg">Full-size frame</a>
+  </header>
+  <main>
+    <form aria-label="Preview settings">
+      <fieldset>
+        <legend class="sr-only">Visual treatment</legend>
+        <label class="treatment"><input type="radio" name="style" value="ledger" checked><span>Ledger</span></label>
+        <label class="treatment"><input type="radio" name="style" value="plotter"><span>Plotter</span></label>
+        <label class="treatment"><input type="radio" name="style" value="scoreboard"><span>Scoreboard</span></label>
+      </fieldset>
+      <label class="frame-field">Frame
+        <select name="frame">
+          <option value="watched">Watched episode</option>
+          <option value="start">Keyboard start</option>
+          <option value="active">Active keyboard play</option>
+          <option value="paused">Paused</option>
+          <option value="wall">Wall hit</option>
+          <option value="body">Body hit</option>
+          <option value="narrow">4 × 2 board</option>
+          <option value="win">Full-board win</option>
+          <option value="empty">Empty history</option>
+        </select>
+      </label>
+    </form>
+    <figure>
+      <img id="preview" src="frames/ledger-watched.svg" width="960" height="640" alt="Ledger, watched episode">
+    </figure>
+  </main>
+  <script>
+    const form = document.querySelector("form");
+    const preview = document.querySelector("#preview");
+    const fullSize = document.querySelector("#full-size");
+    function showFrame() {
+      const treatment = form.querySelector("input:checked");
+      const frame = form.querySelector("select").selectedOptions[0];
+      const url = "frames/" + treatment.value + "-" + frame.value + ".svg";
+      preview.src = url;
+      preview.alt = treatment.labels[0].textContent.trim() + ", " + frame.textContent;
+      fullSize.href = url;
+    }
+    form.addEventListener("change", showFrame);
+    window.addEventListener("pageshow", showFrame);
+  </script>
+</body>
+</html>

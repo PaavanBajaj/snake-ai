@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-labelledby="title">
+<title id="title">scoreboard, keyboard, Wall hit</title>
+<style>
+    text{fill:#FFFFFF;font-family:Helvetica Neue, Arial, sans-serif}
+    .title,.status{font-family:DIN Condensed, Impact, Liberation Sans Narrow, sans-serif;font-weight:700}
+    .label,.axis{font-family:Menlo, Consolas, DejaVu Sans Mono, monospace;fill:#BBC0B6}
+    .label{letter-spacing:1.2px;font-weight:600}
+    .value{font-family:DIN Condensed, Impact, Liberation Sans Narrow, sans-serif;font-weight:700;font-variant-numeric:tabular-nums lining-nums}
+    .control{font-family:Helvetica Neue, Arial, sans-serif;fill:#BBC0B6}
+  </style>
+<rect width="960" height="640" fill="#000"/>
+<text x="40" y="86" class="title" font-size="62" text-anchor="start" textLength="269" lengthAdjust="spacingAndGlyphs">Keyboard play</text>
+<text x="40" y="137" class="status" font-size="32" text-anchor="start">Wall hit</text>
+<path d="M40 165.5h272" fill="none" stroke="#66705E" stroke-width="1" />
+<text x="40" y="216" class="label" font-size="13" text-anchor="start">APPLES</text><text x="40" y="298" class="value" font-size="88" text-anchor="start">3</text>
+<text x="40" y="355" class="label" font-size="13" text-anchor="start">MOVES</text><text x="40" y="437" class="value" font-size="88" text-anchor="start">25</text>
+<path d="M40 512.5h272" fill="none" stroke="#66705E" stroke-width="1" />
+<text x="40" y="550" class="control" font-size="17" text-anchor="start">R restarts</text>
+<text x="40" y="576" class="control" font-size="17" text-anchor="start">Esc quits</text>
+<g aria-label="Board" transform="translate(360 40)">
+<path d="M56.5 0v560 M112.5 0v560 M168.5 0v560 M224.5 0v560 M280.5 0v560 M336.5 0v560 M392.5 0v560 M448.5 0v560 M504.5 0v560 M0 56.5h560 M0 112.5h560 M0 168.5h560 M0 224.5h560 M0 280.5h560 M0 336.5h560 M0 392.5h560 M0 448.5h560 M0 504.5h560" fill="none" stroke="#2B3029" stroke-width="1" stroke-dasharray="2 4"/><rect x=".5" y=".5" width="559" height="559" fill="none" stroke="#66705E"/>
+<path d="M532,308 L476,308 L420,308 L420,364 L364,364 L308,364" fill="none" stroke="#DDE4D2" stroke-width="27.439999999999998" />
+<g transform="translate(448 280) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#DDE4D2"/></g>
+<g transform="translate(392 280) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#DDE4D2"/></g>
+<g transform="translate(392 336) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#DDE4D2"/></g>
+<g transform="translate(336 336) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#DDE4D2"/></g>
+<g transform="translate(280 336) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#DDE4D2"/></g>
+<g transform="translate(504 280) scale(56)"><g transform="rotate(0 .5 .5)"><path d="M.12 .13H.56L.89 .5 .56 .87H.12Z" fill="#FFFFFF"/><path d="M.46 .25h.1v.1h-.1z M.46 .65h.1v.1h-.1z"/></g></g>
+<g transform="translate(168 112) scale(56)"><path d="M.5 .22 .78 .5 .5 .78 .22 .5Z" fill="none" stroke="#C6FC58" stroke-width="0.076" /></g>
+<g transform="translate(504 280) scale(56)"><path d="M.9 .13H1V.87H.9" fill="none" stroke="#FF936D" stroke-width="0.08" /></g>
+</g>
+</svg>

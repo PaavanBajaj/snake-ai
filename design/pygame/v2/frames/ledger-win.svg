@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-labelledby="title">
+<title id="title">ledger, keyboard, Board cleared</title>
+<style>
+    text{fill:#FFFFFF;font-family:Helvetica Neue, Arial, sans-serif}
+    .title,.status{font-family:Georgia, Liberation Serif, serif;font-weight:400}
+    .label,.axis{font-family:Helvetica Neue, Arial, sans-serif;fill:#B8B9AE}
+    .label{letter-spacing:1.2px;font-weight:600}
+    .value{font-family:Menlo, Consolas, DejaVu Sans Mono, monospace;font-weight:400;font-variant-numeric:tabular-nums lining-nums}
+    .control{font-family:Helvetica Neue, Arial, sans-serif;fill:#B8B9AE}
+  </style>
+<rect width="960" height="640" fill="#000"/>
+<text x="40" y="83" class="title" font-size="44" text-anchor="start">Keyboard play</text>
+<path d="M40 156.5h272" fill="none" stroke="#64685E" stroke-width="1" /><text x="40" y="212" class="label" font-size="13" text-anchor="start">APPLES</text><text x="312" y="215" class="value" font-size="49" text-anchor="end">12</text>
+<path d="M40 245.5h272" fill="none" stroke="#64685E" stroke-width="1" /><text x="40" y="301" class="label" font-size="13" text-anchor="start">MOVES</text><text x="312" y="304" class="value" font-size="49" text-anchor="end">37</text>
+<path d="M40 334.5h272" fill="none" stroke="#64685E" stroke-width="1" />
+<text x="40" y="493" class="status" font-size="32" text-anchor="start">Board cleared</text>
+<text x="40" y="548" class="control" font-size="17" text-anchor="start">R restarts</text>
+<text x="40" y="574" class="control" font-size="17" text-anchor="start">Esc quits</text>
+<g aria-label="Board" transform="translate(500 236)">
+<path d="M56.5 0v168 M112.5 0v168 M168.5 0v168 M224.5 0v168 M0 56.5h280 M0 112.5h280" fill="none" stroke="#282B27" stroke-width="1" /><rect x=".5" y=".5" width="279" height="167" fill="none" stroke="#64685E"/>
+<g transform="translate(168 0) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(112 0) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(56 0) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(0 0) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(0 56) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(56 56) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(112 56) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(168 56) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(224 56) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(224 112) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(168 112) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(112 112) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(56 112) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(0 112) scale(56)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(224 0) scale(56)"><g transform="rotate(0 .5 .5)"><path d="M.12 .13H.56L.89 .5 .56 .87H.12Z" fill="#FFFFFF"/></g></g>
+</g>
+</svg>

@@ -2,6 +2,8 @@
 
 Paavan selected [**Option C, history-first dashboard**](#option-c) for keyboard play and the watched-episode viewer. Its watched view gives the chart the largest region. Keyboard play puts the controls on the left and the large board on the right.
 
+[Compare the three version 2 visual treatments for Option C.](v2/README.md)
+
 Compare the three layouts on a **960 × 640** canvas. Each uses the same mock data. A thumbnail jumps to its layout. Expand the nine frames for an option to inspect each state. Use your browser’s **Open Image in New Tab** command for a native-size view.
 
 | Layout | Keyboard play | Watched episode |
@@ -192,4 +194,4 @@ The live example shows six occupied cells, 3 apples, and 24 moves. From the righ
 - Use black `#000000` for the canvas, white `#FFFFFF` for the primary text and head, and `#B7C0BF` for secondary text. Grid lines are `#293231`, perimeter and dividers `#64706E`, body `#C9D3D0`, apple `#BEF477` and impact `#FF936D`.
 - Draw completed apple scores in `#A4AEAD` with a 1.6 px solid stroke. Draw the 20-episode mean in `#BEF477` with a 2.6 px stroke, 7 px on and 4 px off. The horizontal axis is completed episode number and the vertical axis is apples. The first mean in this mock is 2.4 at episode 20.
 
-The fixtures and coordinates live in [render.ts](render.ts). To regenerate the checked-in SVGs, run `deno run --no-config --allow-write=./frames render.ts` from this directory.
+The [sample states](fixtures.ts) supply the [layout renderer](render.ts). To regenerate the checked-in SVGs, run `deno run --no-config --allow-write=./frames render.ts` from this directory.

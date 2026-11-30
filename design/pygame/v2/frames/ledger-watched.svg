@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-labelledby="title">
+<title id="title">ledger, watched episode 50</title>
+<style>
+    text{fill:#FFFFFF;font-family:Helvetica Neue, Arial, sans-serif}
+    .title,.status{font-family:Georgia, Liberation Serif, serif;font-weight:400}
+    .label,.axis{font-family:Helvetica Neue, Arial, sans-serif;fill:#B8B9AE}
+    .label{letter-spacing:1.2px;font-weight:600}
+    .value{font-family:Menlo, Consolas, DejaVu Sans Mono, monospace;font-weight:400;font-variant-numeric:tabular-nums lining-nums}
+    .control{font-family:Helvetica Neue, Arial, sans-serif;fill:#B8B9AE}
+  </style>
+<rect width="960" height="640" fill="#000"/>
+<text x="40" y="80" class="title" font-size="48" text-anchor="start">Score history</text>
+<path d="M40 99.5h560" fill="none" stroke="#64685E" stroke-width="1" />
+<text x="40" y="143" class="axis" font-size="15" text-anchor="start">Apples</text>
+<text x="600" y="536" class="axis" font-size="15" text-anchor="end">Completed episode</text>
+<path d="M40 573h28" fill="none" stroke="#B7BAAB" stroke-width="1.8" />
+<text x="76" y="578" class="axis" font-size="14" text-anchor="start">Score</text>
+<path d="M152 573h30" fill="none" stroke="#C9EF88" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="190" y="578" class="axis" font-size="14" text-anchor="start">20-ep mean</text>
+<path d="M69 478H596" fill="none" stroke="#64685E" stroke-width="1" />
+<text x="57" y="482" class="axis" font-size="14" text-anchor="end">0</text>
+<path d="M69 373.67H596" fill="none" stroke="#282B27" stroke-width="1" />
+<text x="57" y="377.67" class="axis" font-size="14" text-anchor="end">4</text>
+<path d="M69 269.33H596" fill="none" stroke="#282B27" stroke-width="1" />
+<text x="57" y="273.33" class="axis" font-size="14" text-anchor="end">8</text>
+<path d="M69 165H596" fill="none" stroke="#282B27" stroke-width="1" />
+<text x="57" y="169" class="axis" font-size="14" text-anchor="end">12</text>
+<path d="M69 478v5" fill="none" stroke="#64685E" stroke-width="1" />
+<text x="69" y="503" class="axis" font-size="14" text-anchor="middle">1</text>
+<path d="M167.81 478v5" fill="none" stroke="#64685E" stroke-width="1" />
+<text x="167.81" y="503" class="axis" font-size="14" text-anchor="middle">10</text>
+<path d="M277.6 478v5" fill="none" stroke="#64685E" stroke-width="1" />
+<text x="277.6" y="503" class="axis" font-size="14" text-anchor="middle">20</text>
+<path d="M387.4 478v5" fill="none" stroke="#64685E" stroke-width="1" />
+<text x="387.4" y="503" class="axis" font-size="14" text-anchor="middle">30</text>
+<path d="M497.19 478v5" fill="none" stroke="#64685E" stroke-width="1" />
+<text x="497.19" y="503" class="axis" font-size="14" text-anchor="middle">40</text>
+<path d="M596 478v5" fill="none" stroke="#64685E" stroke-width="1" />
+<text x="596" y="503" class="axis" font-size="14" text-anchor="middle">49</text>
+<polyline points="69,478 79.98,425.83 90.96,451.92 101.94,399.75 112.92,478 123.9,425.83 134.88,373.67 145.85,451.92 156.83,399.75 167.81,425.83 178.79,478 189.77,347.58 200.75,399.75 211.73,451.92 222.71,373.67 233.69,425.83 244.67,347.58 255.65,399.75 266.63,451.92 277.6,321.5 288.58,425.83 299.56,373.67 310.54,399.75 321.52,295.42 332.5,373.67 343.48,425.83 354.46,347.58 365.44,269.33 376.42,399.75 387.4,321.5 398.38,347.58 409.35,373.67 420.33,243.25 431.31,347.58 442.29,399.75 453.27,295.42 464.25,373.67 475.23,269.33 486.21,321.5 497.19,347.58 508.17,217.17 519.15,373.67 530.13,295.42 541.1,321.5 552.08,243.25 563.06,347.58 574.04,165 585.02,295.42 596,269.33" fill="none" stroke="#B7BAAB" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="277.6,415.4 288.58,412.79 299.56,410.18 310.54,407.57 321.52,402.36 332.5,397.14 343.48,397.14 354.46,395.84 365.44,386.71 376.42,386.71 387.4,381.49 398.38,374.97 409.35,376.27 420.33,368.45 431.31,363.23 442.29,364.54 453.27,358.02 464.25,359.32 475.23,352.8 486.21,346.28 497.19,347.58 508.17,337.15 519.15,337.15 530.13,331.93 541.1,333.24 552.08,326.72 563.06,322.8 574.04,313.67 585.02,314.98 596,308.46" fill="none" stroke="#C9EF88" stroke-width="3" stroke-dasharray="7 5"/>
+<circle cx="596" cy="269.33" r="3.5" fill="#000" stroke="#B7BAAB" stroke-width="1.8"/>
+<text x="660" y="79" class="title" font-size="31" text-anchor="start">Watched episode</text>
+<path d="M660 99.5h260" fill="none" stroke="#64685E" stroke-width="1" />
+<g aria-label="Board" transform="translate(660 125)">
+<path d="M26.5 0v260 M52.5 0v260 M78.5 0v260 M104.5 0v260 M130.5 0v260 M156.5 0v260 M182.5 0v260 M208.5 0v260 M234.5 0v260 M0 26.5h260 M0 52.5h260 M0 78.5h260 M0 104.5h260 M0 130.5h260 M0 156.5h260 M0 182.5h260 M0 208.5h260 M0 234.5h260" fill="none" stroke="#282B27" stroke-width="1" /><rect x=".5" y=".5" width="259" height="259" fill="none" stroke="#64685E"/>
+<g transform="translate(208 130) scale(26)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(182 130) scale(26)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(182 156) scale(26)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(156 156) scale(26)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(130 156) scale(26)"><rect x=".13" y=".13" width=".74" height=".74" fill="#CECEC1"/></g>
+<g transform="translate(234 130) scale(26)"><g transform="rotate(0 .5 .5)"><path d="M.12 .13H.56L.89 .5 .56 .87H.12Z" fill="#FFFFFF"/></g></g>
+<g transform="translate(78 52) scale(26)"><path d="M.5 .22 .78 .5 .5 .78 .22 .5Z" fill="none" stroke="#C9EF88" stroke-width="0.076" /></g>
+</g>
+<path d="M660 406.5h260" fill="none" stroke="#64685E" stroke-width="1" /><text x="660" y="442" class="label" font-size="13" text-anchor="start">EPISODE</text><text x="920" y="445" class="value" font-size="32" text-anchor="end">50</text>
+<path d="M660 465.5h260" fill="none" stroke="#64685E" stroke-width="1" /><text x="660" y="501" class="label" font-size="13" text-anchor="start">APPLES</text><text x="920" y="504" class="value" font-size="32" text-anchor="end">3</text>
+<path d="M660 524.5h260" fill="none" stroke="#64685E" stroke-width="1" /><text x="660" y="560" class="label" font-size="13" text-anchor="start">MOVES</text><text x="920" y="563" class="value" font-size="32" text-anchor="end">24</text>
+</svg>
