@@ -3,7 +3,7 @@ type Cell = readonly [number, number];
 type Box = readonly [x: number, y: number, width: number, height: number];
 type State = {
   size: Cell;
-  snake: readonly Cell[];
+  snake: readonly [Cell, Cell, Cell, ...Cell[]];
   food: Cell | null;
   moves: number;
   status: string;
@@ -61,10 +61,10 @@ const ink = {
   black: "#000000", white: "#FFFFFF", secondary: "#B7C0BF", grid: "#293231",
   edge: "#64706E", body: "#C9D3D0", raw: "#A4AEAD", lime: "#BEF477", hit: "#FF936D",
 };
-const n = (value: number) => Number(value.toFixed(2));
+const roundCoord = (value: number) => Number(value.toFixed(2));
 
 function line(x1: number, y1: number, x2: number, y2: number, color: string, width = 1) {
-  return `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" stroke="${color}" stroke-width="${width}"/>`;
+  return `<line x1="${roundCoord(x1)}" y1="${roundCoord(y1)}" x2="${roundCoord(x2)}" y2="${roundCoord(y2)}" stroke="${color}" stroke-width="${width}"/>`;
 }
 
 function label(x: number, y: number, value: string | number, size = 16, color = ink.white,
@@ -118,8 +118,8 @@ function chart([x, y, w, h]: Box, completed: readonly number[]) {
   const left = x + 26, right = x + w - 10;
   const top = y + (compact ? 93 : 64), bottom = y + h - 49;
   const lastEpisode = Math.max(20, completed.length);
-  const px = (ep: number) => n(left + (ep - 1) / (lastEpisode - 1) * (right - left));
-  const py = (score: number) => n(bottom - score / 12 * (bottom - top));
+  const px = (ep: number) => roundCoord(left + (ep - 1) / (lastEpisode - 1) * (right - left));
+  const py = (score: number) => roundCoord(bottom - score / 12 * (bottom - top));
   const dash = 'stroke-dasharray="7 4"';
   const parts = [
     label(x, y + 22, "Score history", 22),
@@ -132,7 +132,7 @@ function chart([x, y, w, h]: Box, completed: readonly number[]) {
   ];
   for (const tick of [0, 4, 8, 12]) {
     parts.push(line(left, py(tick), right, py(tick), ink.grid));
-    parts.push(label(left - 7, n(py(tick) + 4), tick, 13, ink.secondary, "end"));
+    parts.push(label(left - 7, roundCoord(py(tick) + 4), tick, 13, ink.secondary, "end"));
   }
   parts.push(line(left, top, left, bottom, ink.edge), line(left, bottom, right, bottom, ink.edge));
   for (const tick of (completed.length ? [1, 10, 20, 30, 40, 49] : [1, 10, 20])) {
@@ -140,7 +140,7 @@ function chart([x, y, w, h]: Box, completed: readonly number[]) {
     parts.push(label(px(tick), bottom + 21, tick, 13, ink.secondary, "middle"));
   }
   if (completed.length === 0) {
-    parts.push(label(n((left + right) / 2), n((top + bottom) / 2), "No completed episodes", 16, ink.secondary, "middle"));
+    parts.push(label(roundCoord((left + right) / 2), roundCoord((top + bottom) / 2), "No completed episodes", 16, ink.secondary, "middle"));
   } else {
     const raw = completed.map((score, i) => `${px(i + 1)},${py(score)}`);
     // Index 19 ends the first full window. Never average an incomplete prefix.
