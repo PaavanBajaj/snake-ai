@@ -136,6 +136,55 @@ def test_abandoned_reset_leaves_a_gap_in_the_mean(tmp_path: Path) -> None:
     assert history.means == [(21, 1.0)]
 
 
+@pytest.mark.parametrize(("actions", "reason"), [((0, 0), "wall"), ((0, 2, 2, 2), "body")])
+def test_watched_collision_waits_for_escape(tmp_path, monkeypatch, actions, reason):
+    from pygame import freetype
+    from visualization.scoreboard import DISPLAY_FACES
+
+    monkeypatch.setenv("SDL_VIDEODRIVER", "dummy")
+    monkeypatch.setattr(pygame.time, "wait", lambda ms: None)
+    path = tmp_path / "loss.csv"
+    events = iter([
+        pygame.event.Event(pygame.KEYDOWN, key=pygame.K_SPACE),
+        pygame.event.Event(pygame.KEYDOWN, key=pygame.K_r),
+        pygame.event.Event(pygame.WINDOWEXPOSED),
+        pygame.event.Event(pygame.KEYDOWN, key=pygame.K_ESCAPE),
+    ])
+    frames = []
+
+    def wait():
+        screen = pygame.display.get_surface()
+        header = pygame.Surface((280, 100))
+        font = freetype.SysFont(DISPLAY_FACES, 41, bold=True)
+        font.render_to(header, (10, 18), "You've lost", "white", size=37)
+        font.render_to(header, (10, 68), "Press Escape to return", "white", size=18)
+        assert pygame.image.tobytes(screen.subsurface((650, 0, 280, 100)), "RGB") == pygame.image.tobytes(header, "RGB")
+        assert len(path.read_text().splitlines()) == 2
+        frames.append(pygame.image.tobytes(screen, "RGB"))
+        return next(events)
+
+    monkeypatch.setattr(pygame.event, "wait", wait)
+    with EpisodeMonitor(SnakeEnv(4, 2), path, watch_every=1, hold_on_loss=True) as monitor:
+        monitor.reset(seed=0)
+        for action in actions:
+            _, _, terminated, _, info = monitor.step(action)
+        assert terminated and info["end_reason"] == reason
+        assert len(frames) == 4 and len(set(frames)) == 1
+        assert not pygame.display.get_init()
+
+
+def test_hold_skips_a_headless_loss_and_a_watched_win(tmp_path, monkeypatch):
+    monkeypatch.setenv("SDL_VIDEODRIVER", "dummy")
+    monkeypatch.setattr(pygame.time, "wait", lambda ms: None)
+    monkeypatch.setattr(pygame.event, "wait", lambda: pytest.fail("Unexpected loss screen"))
+    with EpisodeMonitor(SnakeEnv(4, 2), tmp_path / "win.csv", watch_every=2, hold_on_loss=True) as monitor:
+        for actions, reason in [((0, 0), "wall"), ((0, 2, 2, 0, 0, 2), "win")]:
+            monitor.reset(seed=0)
+            for action in actions:
+                _, _, terminated, _, info = monitor.step(action)
+            assert terminated and info["end_reason"] == reason
+
+
 def test_mean_remains_visible_when_episodes_share_a_pixel() -> None:
     history = ScoreHistory()
     # After many abandoned resets the two full windows map to the same plotted pixel.

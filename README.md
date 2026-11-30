@@ -4,6 +4,20 @@
 
 Play, train, or compare the four agents using the [club agent guide](agents/README.md).
 
+## Run the club demo on a Mac
+
+From the repository root, set up Python and open the menu.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install '.[agents,test,viewer]'
+"./Test SnakeAI.command"
+```
+
+Choose **1** to play with the keyboard, **2–5** to watch an agent, **6** to benchmark all four, **7** to run the tests, or **8** for a short training run. A collision in keyboard play or a watched agent demo leaves the final board on screen. Press **Escape** to return to the menu. Demo scores and training logs are saved under `results/demo-runs/`.
+
+**Contributors.** Paavan Bajaj developed the game environment, keyboard controls, viewer, and dashboard. Rudra Chopra developed the four agents, learning pipelines, trained checkpoints, benchmarks, and club launcher. [PaavanBajaj](https://github.com/PaavanBajaj) · [RudraChopra](https://github.com/RudraChopra)
+
 ## View the Scoreboard layout
 
 Open [the Scoreboard preview](visualization/index.html) from a downloaded checkout. The frame selector shows the nine approved keyboard and dashboard states. The preview opens offline in a browser. [Design measurements and selection](https://github.com/PaavanBajaj/snake-ai/issues/3#issuecomment-7265441832).
@@ -17,7 +31,7 @@ python -m pip install '.[viewer]'
 python -m visualization.keyboard
 ```
 
-The snake starts facing right and waits for a legal direction. Use the **arrow keys** or **WASD** to start and steer. Each tick accepts one turn and ignores direct reversals. **Space** pauses or resumes, **R** starts a fresh game, and **Esc** or the window close button exits. After a collision, the board holds the impact mark and the move count includes the final attempt.
+The snake starts facing right and waits for a legal direction. Use the **arrow keys** or **WASD** to start and steer. Each tick accepts one turn and ignores direct reversals. **Space** pauses or resumes, **R** restarts a live game, and **Esc** or the window close button exits. After a collision, the board shows the impact mark and final move count until you dismiss the loss screen.
 
 The default speed is 8 moves per second. Use `--speed` to choose a whole number from 1 to 30. For a slower game with repeatable apple placement, run `python -m visualization.keyboard --speed 2 --seed 15`.
 

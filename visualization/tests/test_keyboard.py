@@ -128,7 +128,7 @@ def test_pause_resume_and_restart_during_play(monkeypatch: pytest.MonkeyPatch) -
     run_session(monkeypatch, inputs(), "--speed", "2")
 
 
-def test_wall_holds_the_fatal_move_until_restart(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_wall_holds_the_fatal_move_until_escape(monkeypatch: pytest.MonkeyPatch) -> None:
     def inputs() -> Script:
         # Five straight attempts from (5, 5) reach the right edge and then hit it.
         # Render that independent trace to check the live counts, status and impact together.
@@ -139,7 +139,7 @@ def test_wall_holds_the_fatal_move_until_restart(monkeypatch: pytest.MonkeyPatch
             assert info == {"moves": 5, "end_reason": "wall", "attempted_cell": (10, 5)}
             expected = pygame.Surface(CANVAS)
             view = Scoreboard("Keyboard play")
-            view.draw(expected, replay.state, info, status="Wall hit", hints=("R restarts", "Esc quits"))
+            view.draw(expected, replay.state, info, status="You've lost", hints=("Press Escape to return",))
             yield key(pygame.K_RIGHT)
             yield 625
             screen = pygame.display.get_surface()
@@ -152,10 +152,8 @@ def test_wall_holds_the_fatal_move_until_restart(monkeypatch: pytest.MonkeyPatch
             assert pixels(screen) == pixels(expected)
             yield key(pygame.K_r)
             yield 2_000
-            _, info = replay.reset()
-            view.draw(expected, replay.state, info, status="Ready", hints=("Arrows / WASD to start",))
             assert pixels(screen) == pixels(expected)
-            yield pygame.event.Event(pygame.QUIT)
+            yield key(pygame.K_ESCAPE)
 
     run_session(monkeypatch, inputs())
 
