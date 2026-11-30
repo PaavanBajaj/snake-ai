@@ -10,10 +10,12 @@ dist/
 tests/
 design/
 
-# Ship the runtime board smoke so contributors can replay the rendering checks.
+# Include the shared Pygame replay tests.
 !visualization/tests/
 visualization/tests/*
 !visualization/tests/test_board.py
+!visualization/tests/test_dashboard.py
+!visualization/tests/test_keyboard.py
 
 # Local training and evaluation runs. The club sample is tracked.
 .snake-run.lock

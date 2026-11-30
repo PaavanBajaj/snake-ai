@@ -8,7 +8,20 @@ Play, train, or compare the four agents using the [club agent guide](agents/READ
 
 Open [the Scoreboard preview](visualization/index.html) from a downloaded checkout. The frame selector shows the nine approved keyboard and dashboard states. The preview opens offline in a browser. [Design measurements and selection](https://github.com/PaavanBajaj/snake-ai/issues/3#issuecomment-7265441832).
 
-## Record a headless run
+## Play with the keyboard
+
+In a Python 3.10+ environment, install the viewer and launch the game from the repository root.
+
+```sh
+python -m pip install '.[viewer]'
+python -m visualization.keyboard
+```
+
+The snake starts facing right and waits for a legal direction. Use the **arrow keys** or **WASD** to start and steer. Each tick accepts one turn and ignores direct reversals. **Space** pauses or resumes, **R** starts a fresh game, and **Esc** or the window close button exits. After a collision, the board holds the impact mark and the move count includes the final attempt.
+
+The default speed is 8 moves per second. Use `--speed` to choose a whole number from 1 to 30. For a slower game with repeatable apple placement, run `python -m visualization.keyboard --speed 2 --seed 15`.
+
+## Attach the monitor to a training loop
 
 From the repository root, install with Python 3.10 or newer.
 
@@ -28,7 +41,8 @@ from environment import SnakeEnv
 from visualization import EpisodeMonitor
 
 csv_path = "episodes.csv"
-with EpisodeMonitor(SnakeEnv(), csv_path=csv_path) as env:
+watch_every = None  # Headless logging. With the viewer installed, use 1 to watch all three.
+with EpisodeMonitor(SnakeEnv(), csv_path=csv_path, watch_every=watch_every) as env:
     for seed in (15, 16, 17):
         observation, info = env.reset(seed=seed)  # Seeds apple placement.
         env.action_space.seed(seed)  # Only the example sampler needs this seed.
@@ -47,6 +61,20 @@ PY
 Keep the wrapper, reset, step, and end-flag check when you plug in your policy. Each completed episode writes one row. `episode` counts resets starting at 1, `apples` counts apples eaten, `moves` includes the fatal attempt, and `episode_return` sums all rewards. `end_reason` is `wall`, `body`, `win`, or `no_food`. Resetting or closing partway through a game omits that episode from the CSV.
 
 For a run without logging, use `with SnakeEnv() as env:` and the same reset and step loop. To replay a game, reset with its seed and board settings, then pass the recorded actions to `step` in order. The earlier `from snake_ai import SnakeEnv` import also works.
+
+## Watch selected episodes and reopen the chart
+
+In the activated environment, run the sampled-action demo with a new CSV filename.
+
+```sh
+python -m pip install '.[viewer]'
+python -m visualization.watch --episodes 100 --watch-every 50 --seed 14 --csv watched.csv
+python -m visualization.plot watched.csv
+```
+
+The demo seeds the board and action sampler with 14 for episode 1, then increments the seed for each game. Episodes 50 and 100 open at eight frames per second, from reset through the final move. The intervening episodes run at full speed. Close the dashboard during episode 50 to detach it. The demo finishes all 100 games and prints the CSV path. The last command opens their score chart.
+
+To watch your own loop, set `watch_every=50` in the wrapper above and pass the action your policy chose to `step`, including exploratory moves. The board, apples, and moves follow that call. The solid line plots apples for each completed episode at its recorded episode number. The dashed green line averages the most recent 20 completed scores, starting with the 20th completion. The CSV plot uses the same renderer and includes every completed headless game. [View the dashboard during episode 50](visualization/frames/dashboard-episode-50.png).
 
 ## Watch the seeded episode
 
@@ -88,5 +116,3 @@ Run Gymnasium's checker in the activated environment.
 ```sh
 python -c 'from gymnasium.utils.env_checker import check_env; from environment import SnakeEnv; check_env(SnakeEnv(), skip_render_check=True)'
 ```
-
-With the viewer extra and pytest installed, run `python -m pytest -q visualization/tests/test_board.py` to check the rendered pixels and seeded replays using SDL's dummy display.
