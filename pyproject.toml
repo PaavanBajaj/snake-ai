@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snake-ai"
+version = "0.1.0"
+description = "A headless Snake environment for Gymnasium"
+requires-python = ">=3.10"
+dependencies = ["gymnasium>=1.1,<2", "numpy>=1.21"]
+
+[tool.setuptools]
+packages = ["environment", "snake_ai", "visualization"]
+include-package-data = false
+
+# Keep the original Python import path when installing the environment.
+[tool.setuptools.package-dir]
+snake_ai = "environment/compat/snake_ai"
+
+[tool.setuptools.package-data]
+environment = ["py.typed"]
+snake_ai = ["py.typed"]
+visualization = ["index.html", "frames/scoreboard-*.svg"]

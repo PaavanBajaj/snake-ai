@@ -7,5 +7,5 @@ dist/
 .mypy_cache/
 
 # Local replay tests and the complete design workshop.
-/tests/
-/design/
+tests/
+design/
