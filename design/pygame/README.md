@@ -1,12 +1,14 @@
-# Choose the Pygame layout
+# Pygame layout reference
 
-Compare the keyboard and watched views on a **960 × 640** canvas. Each column uses the same mock data. Open a thumbnail for the full-size frame, or expand an option below to see its states in order.
+Paavan selected [**Option C, history-first dashboard**](#option-c) for keyboard play and the watched-episode viewer. Its watched view gives the chart the largest region. Keyboard play puts the controls on the left and the large board on the right.
+
+Compare the three layouts on a **960 × 640** canvas. Each uses the same mock data. A thumbnail jumps to its layout. Expand the nine frames for an option to inspect each state. Use your browser’s **Open Image in New Tab** command for a native-size view.
 
 | Layout | Keyboard play | Watched episode |
 | --- | --- | --- |
-| [**A**<br>Board with a right rail](#option-a) | [![Option A, active keyboard play](frames/a-active.svg)](frames/a-active.svg) | [![Option A, watched episode with history](frames/a-watched.svg)](frames/a-watched.svg) |
-| [**B**<br>Stacked board and chart](#option-b) | [![Option B, active keyboard play](frames/b-active.svg)](frames/b-active.svg) | [![Option B, watched episode with history](frames/b-watched.svg)](frames/b-watched.svg) |
-| [**C**<br>History-first dashboard](#option-c) | [![Option C, active keyboard play](frames/c-active.svg)](frames/c-active.svg) | [![Option C, watched episode with history](frames/c-watched.svg)](frames/c-watched.svg) |
+| [**A**<br>Board with a right rail](#option-a) | [![Option A, active keyboard play](frames/a-active.svg)](#option-a) | [![Option A, watched episode with history](frames/a-watched.svg)](#option-a) |
+| [**B**<br>Stacked board and chart](#option-b) | [![Option B, active keyboard play](frames/b-active.svg)](#option-b) | [![Option B, watched episode with history](frames/b-watched.svg)](#option-b) |
+| [**C**<br>History-first dashboard](#option-c) | [![Option C, active keyboard play](frames/c-active.svg)](#option-c) | [![Option C, watched episode with history](frames/c-watched.svg)](#option-c) |
 
 ### Reading the frames
 
@@ -140,7 +142,7 @@ The live example shows six occupied cells, 3 apples, and 24 moves. From the righ
 | Watched column | x = 656 to 928. Title baseline y = 76. Board region (656, 103), 272 × 286. Default grid origin (657, 111), cell 27. |
 | Watched counters | Below the board at top y = 414. Columns at x = 656, 750, 844. |
 
-<details>
+<details open>
 <summary>View all nine frames for option C</summary>
 
 **Active keyboard play.** Move 24. The head faces the right edge.
